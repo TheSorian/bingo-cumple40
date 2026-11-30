@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bingo Musical · Cumple 40</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎂</text></svg>">
+<title>Bingo Musical</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎵</text></svg>">
 <style>
   :root{
     --bg:#120a1f; --panel:rgba(255,255,255,.055); --panel-solid:#1b1229; --line:rgba(255,255,255,.12);
@@ -14,6 +14,7 @@
     --font:"Segoe UI",system-ui,-apple-system,sans-serif;
   }
   *{box-sizing:border-box}
+  [hidden]{display:none!important}
   html,body{min-height:100%}
   body{
     margin:0;color:var(--text);font-family:var(--font);padding:18px 18px 70px;
@@ -24,7 +25,7 @@
   @keyframes fondo{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 
   /* confeti flotante de fondo */
-  #floaters{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  #floaters{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;overflow:hidden;z-index:0}
   .floater{position:absolute;top:-8vh;font-size:22px;opacity:.32;animation:caer linear infinite;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
   @keyframes caer{
     0%{transform:translate3d(0,-10vh,0) rotate(0deg)}
@@ -35,7 +36,7 @@
   /* cabecera */
   header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:18px}
   .brand{display:flex;align-items:center;gap:14px;min-width:0}
-  .cake{font-size:44px;line-height:1;animation:flotar 4s ease-in-out infinite}
+  .logo{font-size:44px;line-height:1;animation:flotar 4s ease-in-out infinite}
   @keyframes flotar{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
   h1{font-size:clamp(24px,3.4vw,34px);margin:0;line-height:1.05;letter-spacing:-.5px;
      background:linear-gradient(90deg,var(--pink),var(--orange),var(--gold),var(--teal),var(--blue),var(--violet));
@@ -91,7 +92,7 @@
   .mini-btn{width:34px;height:34px;padding:0;border-radius:10px;font-size:14px;flex:none;
             display:grid;place-items:center;background:rgba(255,255,255,.07)}
   .ytbox{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
-  .ytbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .ytbox iframe{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;border:0}
   .ytmsg{margin:0;padding:20px 12px;color:var(--muted);font-size:13px;text-align:center;line-height:1.6}
   .ytmsg a{color:var(--teal);font-weight:800}
 
@@ -169,7 +170,7 @@
   @media (max-width:520px){
     body{padding:12px 12px 55px}
     .card{padding:16px;border-radius:18px}
-    .cake{font-size:34px}
+    .logo{font-size:34px}
     .badge{white-space:normal;font-size:12px}
     .now{gap:12px}
     .num{font-size:44px;min-width:60px}
@@ -191,6 +192,45 @@
   .recent .rt{font-size:13.5px;font-weight:700;line-height:1.25;min-width:0}
   .recent .rt em{display:block;font-style:italic;font-weight:400;color:var(--muted);font-size:11px;margin-top:2px}
   .recent .vacio{color:var(--muted);font-size:13px;margin:0}
+
+  .hdr-right{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .pill-btn{padding:8px 12px;font-size:12px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:var(--text)}
+  .pill-btn.on{border-color:var(--teal);color:var(--teal);background:rgba(0,224,192,.1)}
+  .players-list{max-height:190px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+  .pl-row{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.06);font-size:12.5px}
+  .pl-row b{color:var(--gold)}
+  .pl-row .kick{margin-left:auto;padding:3px 8px;font-size:11px;border-radius:8px;background:rgba(255,77,128,.15);border-color:rgba(255,77,128,.3);color:#ff9ab8}
+  .win-alerts{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+  .win-alert{padding:9px 12px;border-radius:12px;background:linear-gradient(120deg,rgba(255,209,102,.2),rgba(255,77,128,.2));border:1px solid var(--gold);color:var(--gold);font-size:13px;font-weight:800}
+  .radar-box{margin-bottom:10px;padding:9px 12px;border-radius:12px;background:rgba(0,224,192,.1);border:1px solid rgba(0,224,192,.4);color:#c7fff5;font-size:12.5px;line-height:1.4}
+  .radar-box b{color:var(--gold)}
+  .modal-bg{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(8,4,16,.8);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;z-index:80}
+  .modal-bg.open{display:flex}
+  .modal{width:100%;max-width:360px;background:#1b112b;border:1px solid var(--line);border-radius:20px;padding:22px;text-align:center}
+  .modal h2{margin:0 0 8px}
+  .modal input{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.4);color:var(--text);font-size:20px;letter-spacing:6px;text-align:center;outline:none}
+  .modal .qr-wrap{background:#fff;padding:12px;border-radius:16px;display:inline-block;margin:10px 0}
+  .claim-card{border:2px solid var(--gold);background:linear-gradient(135deg,rgba(255,159,28,.16),rgba(180,107,255,.16));animation:latido 2s infinite}
+  .claim-verdict{padding:10px 12px;border-radius:12px;font-size:13px;font-weight:800;margin:8px 0 12px}
+  .claim-verdict.ok{background:rgba(0,224,192,.18);border:1px solid var(--teal);color:#b9fff4}
+  .claim-verdict.bad{background:rgba(255,77,128,.2);border:1px solid var(--pink);color:#ffd1df}
+  .claim-btns{display:flex;gap:8px}
+  .claim-btns button{flex:1;padding:12px 10px;font-size:14px}
+  .btn-approve{background:linear-gradient(135deg,var(--teal),#38b6ff);color:#04231f;border:none}
+  .btn-reject{background:rgba(255,77,128,.22);border-color:rgba(255,77,128,.55);color:#ffd1df}
+  .tv-vol-box{display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);padding:6px 10px;border-radius:12px;font-size:12px}
+  .tv-vol-box input[type=range]{width:76px;accent-color:var(--teal);cursor:pointer}
+  .check-tv-bar{display:flex;gap:8px;margin-top:10px}
+  .check-tv-bar button{flex:1;padding:9px 10px;font-size:12px;border-radius:11px}
+  .modal.wide{max-width:640px;text-align:left;max-height:90vh;display:flex;flex-direction:column}
+  .modal.wide input[type=text],.modal.wide input[type=search]{letter-spacing:normal;font-size:13px;text-align:left;padding:10px 12px}
+  .s-row{display:flex;gap:8px;align-items:center;margin-top:8px}
+  .s-box{max-height:170px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.22);margin-top:8px}
+  .s-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid rgba(255,255,255,.06);font-size:12.5px}
+  .s-item:last-child{border-bottom:none}
+  .s-item .st{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .s-item .sa{color:var(--muted);font-size:11px;max-width:35%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .s-item button{padding:4px 9px;font-size:11px;border-radius:8px;flex:none}
 </style>
 </head>
 <body>
@@ -199,13 +239,24 @@
 <div class="wrap">
   <header>
     <div class="brand">
-      <div class="cake">🎂</div>
+      <div class="logo">🎵</div>
       <div style="min-width:0">
-        <h1>Bingo Musical · <span id="plName">Cumple 40</span></h1>
+        <h1>Bingo Musical<span id="plName"></span></h1>
         <p class="sub">Panel del presentador · una pulsación por canción 🎵</p>
       </div>
     </div>
-    <div class="badge">🎤 Sonando <b id="cnt">0</b><span class="sep"> de </span><b id="tot">0</b></div>
+    <div class="hdr-right">
+      <button class="pill-btn" id="btnSongsModal" title="Cambiar canciones antes de empezar">🎵 Canciones</button>
+      <button class="pill-btn" id="btnQrModal">📱 QR Jugadores</button>
+      <button class="pill-btn" id="btnAudioTarget" title="Cambiar dónde suena la música">🔊 Audio: Auto</button>
+      <div class="tv-vol-box" title="Volumen de la TV"><span>🔈</span><input type="range" id="tvVolRange" min="0" max="100" value="100"><span id="tvVolPct">100%</span></div>
+      <button class="pill-btn on" id="btnTvSfx" title="Efectos de sonido en la TV">🔔 SFX</button>
+      <button class="pill-btn" id="btnTvShowcase" title="Enseñar la Dyson V8 en 3D en la TV">🎁 Dyson TV</button>
+      <button class="pill-btn" id="btnTvPuzzle" title="Enseñar el Cuadro Puzzle en 3D en la TV">🧩 Puzzle TV</button>
+      <button class="pill-btn" id="btnTvTitle" title="Mostrar u ocultar el título actual en la TV">👁️ TV: Oculto</button>
+      <div class="badge" id="tvBadge">📱 Sin TV</div>
+      <div class="badge">🎤 Sonando <b id="cnt">0</b><span class="sep"> de </span><b id="tot">0</b></div>
+    </div>
   </header>
 
   <div class="grid">
@@ -221,18 +272,11 @@
       </div>
 
       <div class="player">
-        <div class="ptabs">
-          <button class="ptab on" id="tabSpoti" aria-pressed="true" title="Preview de 30 s de Spotify"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg> Spotify · 30 s</button>
-          <button class="ptab" id="tabYt" aria-pressed="false" title="Vídeo de YouTube">▶ YouTube</button>
-        </div>
-        <div class="pane" id="paneSpoti">
+        <div class="pane" id="paneSpoti" style="margin-top:0">
           <button class="play" id="play" title="Reproducir 30 s" disabled><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
           <div class="pbar" id="pbar" title="Avanzar en el preview"><span id="pfill"></span></div>
           <span class="ptime" id="ptime">0:00</span>
           <button class="mini-btn" id="replay" title="Volver a empezar" disabled>↻</button>
-        </div>
-        <div class="pane" id="paneYt" hidden>
-          <div class="ytbox" id="ytbox"><p class="ytmsg">Elige una canción</p></div>
         </div>
       </div>
       <audio id="audio" preload="none"></audio>
@@ -259,11 +303,33 @@
     </div>
 
     <div style="display:flex;flex-direction:column;gap:16px">
+      <section class="card claim-card" id="claimCard" hidden>
+        <h2>🔍 En comprobación</h2>
+        <div id="claimInfo" style="font-size:15px;font-weight:800"></div>
+        <div class="claim-verdict" id="claimVerdict"></div>
+        <div class="claim-btns">
+          <button class="btn-approve" id="btnApproveClaim">✅ Aprobar y celebrar</button>
+          <button class="btn-reject" id="btnRejectClaim">❌ Falsa alarma</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>👥 Jugadores en móvil (<span id="plCount">0</span>)</h2>
+        <div class="radar-box" id="nextPrizeRadar" hidden></div>
+        <div class="win-alerts" id="winAlerts"></div>
+        <div class="players-list" id="playersList"><p class="vacio" style="color:var(--muted);font-size:12px;margin:0">Ningún jugador conectado aún. Comparte el QR.</p></div>
+      </section>
+
       <section class="card">
         <h2>🎟️ Comprobar cartón</h2>
         <select id="cardSel"></select>
         <div class="mini" id="mini"></div>
         <div class="status" id="cardStatus">Elige un cartón para ver qué canciones le faltan.</div>
+        <div class="check-tv-bar">
+          <button id="btnCheckLineaTv">🔍 LÍNEA en TV</button>
+          <button id="btnCheckXTv">🔍 X en TV</button>
+          <button id="btnCheckBingoTv">🔍 BINGO en TV</button>
+        </div>
       </section>
 
       <section class="card">
@@ -276,24 +342,83 @@
 
   <div class="foot">
     <p class="foot-credit">Generado a partir de la playlist de Spotify · orden aleatorio reproducible · ¡a cantar! 🎉</p>
-    <p class="pdfs"><span>Para imprimir</span><a id="pdfCartones" href="salida/cartones_bingo_musical.pdf">Cartones</a><a id="pdfHoja" href="salida/hoja_presentador.pdf">Hoja de control</a><a id="pdfInstrucciones" href="salida/instrucciones_bingo_musical.pdf">Instrucciones</a></p>
+    <p class="pdfs"><span>Para imprimir</span><a id="pdfCartones" href="/cartones.pdf">Cartones</a><a id="pdfHoja" href="/hoja-de-control.pdf">Hoja de control</a><a id="pdfInstrucciones" href="/instrucciones.pdf">Instrucciones</a></p>
   </div>
 </div>
 
+<!-- MODAL PIN PRESENTADOR -->
+<div class="modal-bg" id="presPinModal">
+  <div class="modal">
+    <h2>🎤 Panel del Presentador</h2>
+    <p style="color:var(--muted);font-size:13px;margin:0 0 14px">Introduce el PIN de presentador</p>
+    <input type="password" id="presPinIn" inputmode="numeric" maxlength="10" placeholder="••••">
+    <p id="presPinErr" style="color:#ff7aa2;font-size:12px;min-height:18px;margin:8px 0 0"></p>
+    <button class="primary" id="presPinBtn" style="width:100%;margin-top:8px;min-width:0">Entrar</button>
+  </div>
+</div>
+
+<!-- MODAL QR JUGADORES -->
+<div class="modal-bg" id="qrModal">
+  <div class="modal">
+    <h2>📱 Únete desde el móvil</h2>
+    <p style="color:var(--muted);font-size:13px;margin:0">Escanea para recibir tu cartón automáticamente</p>
+    <div class="qr-wrap" id="presQrBox"></div>
+    <p id="presQrUrl" style="font-size:12px;color:var(--teal);word-break:break-all;margin:0 0 12px"></p>
+    <div style="display:flex;gap:8px">
+      <button id="copyJoinUrl" style="flex:1">📋 Copiar enlace</button>
+      <button id="closeQrModal" class="ghost" style="flex:1">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL EDITOR DE CANCIONES -->
+<div class="modal-bg" id="songsModal">
+  <div class="modal wide">
+    <h2 style="margin:0 0 4px">🎵 Canciones del Bingo</h2>
+    <p style="color:var(--muted);font-size:12px;margin:0">Solo editable antes de empezar. Al guardar se regeneran los cartones.</p>
+
+    <div class="s-row">
+      <input type="text" id="spotiUrlIn" placeholder="Pega enlace de playlist o canción de Spotify…" style="flex:1">
+      <button id="btnSpotiAdd" style="padding:9px 11px;font-size:12px">+ Añadir</button>
+      <button id="btnSpotiRepl" style="padding:9px 11px;font-size:12px">Reemplazar</button>
+    </div>
+
+    <div class="s-row">
+      <input type="search" id="songSearchIn" placeholder="Buscar canción suelta por nombre o artista…" style="flex:1">
+      <button id="btnSongSearch" style="padding:9px 12px;font-size:12px">🔎 Buscar</button>
+    </div>
+    <div class="s-box" id="songSearchRes" hidden style="max-height:130px"></div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12px;color:var(--muted)">
+      <span>Lista actual: <b id="draftCount" style="color:var(--text)">0</b> canciones (mín. 25)</span>
+      <span id="songsMsg" style="color:var(--teal)"></span>
+    </div>
+    <div class="s-box" id="draftList" style="flex:1;min-height:140px;max-height:220px"></div>
+    <audio id="editorAudio" preload="none"></audio>
+
+    <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+      <button class="primary" id="btnSaveSongs" style="flex:2;min-width:160px;padding:11px;font-size:14px">💾 Guardar y generar cartones</button>
+      <button class="ghost" id="btnRestoreSongs" style="padding:11px;font-size:12px">↺ Originales</button>
+      <button class="ghost" id="closeSongsModal" style="padding:11px;font-size:12px">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<script src="/data.js"></script>
+<script src="/qr.js"></script>
 <script>
-const D = {"playlist": "Cumple 40", "titulo": "Cumple 40", "filas": 5, "columnas": 5, "centroLibre": false, "canciones": [{"id": 1, "titulo": "Nochentera", "titulo_corto": "Nochentera", "artista": "Vicco", "artista_corto": "Vicco", "ms": 202184, "uri": "spotify:track:20CozgjF6bshBw8cLhN23B", "preview": "https://p.scdn.co/mp3-preview/87b1f63948a107e84c39fdef8cb6d7c164f06a20", "youtube_id": "1j_dSNUGU-U", "url": "https://open.spotify.com/track/20CozgjF6bshBw8cLhN23B"}, {"id": 2, "titulo": "El Fin del Mundo", "titulo_corto": "El Fin del Mundo", "artista": "La La Love You, Axolotes Mexicanos", "artista_corto": "La La Love You", "ms": 188093, "uri": "spotify:track:70JnnNNAxPjvZGPwjJfX47", "preview": "https://p.scdn.co/mp3-preview/217cf1fdf0106725490e8e8aa0c4445f953b8a3b", "youtube_id": "6cF6b6pLijE", "url": "https://open.spotify.com/track/70JnnNNAxPjvZGPwjJfX47"}, {"id": 3, "titulo": "Tenía Tanto Que Darte", "titulo_corto": "Tenía Tanto Que Darte", "artista": "Nena Daconte", "artista_corto": "Nena Daconte", "ms": 204560, "uri": "spotify:track:3Th2of8xIYyImVLXUbzaTp", "preview": "https://p.scdn.co/mp3-preview/6216241252ca3e5ba513a4532cd59aec1d79d602", "youtube_id": "rd8ZFtD5rM8", "url": "https://open.spotify.com/track/3Th2of8xIYyImVLXUbzaTp"}, {"id": 4, "titulo": "Princesas", "titulo_corto": "Princesas", "artista": "Pereza", "artista_corto": "Pereza", "ms": 216999, "uri": "spotify:track:3hlWUNjAlbZ6nOjAbrivBv", "preview": "https://p.scdn.co/mp3-preview/810418e0dadad7a1fcb3510f0228aba9a5a14668", "youtube_id": "A9UdCLGvjXg", "url": "https://open.spotify.com/track/3hlWUNjAlbZ6nOjAbrivBv"}, {"id": 5, "titulo": "La Revolución Sexual", "titulo_corto": "La Revolución Sexual", "artista": "La Casa Azul", "artista_corto": "La Casa Azul", "ms": 274160, "uri": "spotify:track:5zHvsFZoCzLmhbRbYDkg42", "preview": "https://p.scdn.co/mp3-preview/9b4ca3ad3549086ffc2b1157289c4dd404d57f55", "youtube_id": "n5vjW13cNr0", "url": "https://open.spotify.com/track/5zHvsFZoCzLmhbRbYDkg42"}, {"id": 6, "titulo": "Zapatillas", "titulo_corto": "Zapatillas", "artista": "El Canto Del Loco", "artista_corto": "El Canto Del Loco", "ms": 172640, "uri": "spotify:track:42VgiRyg0YjtRVLiPFNxPJ", "preview": "https://p.scdn.co/mp3-preview/73b5ecb7b405bb04a7add957841a43022d4bf9aa", "youtube_id": "nHxam-MQg-o", "url": "https://open.spotify.com/track/42VgiRyg0YjtRVLiPFNxPJ"}, {"id": 7, "titulo": "Ingobernable", "titulo_corto": "Ingobernable", "artista": "C. Tangana, Gipsy Kings, Nicolas Reyes, Tonino Baliardo", "artista_corto": "C. Tangana", "ms": 187053, "uri": "spotify:track:3SK45LddxlEkzI8OWO9Eyo", "preview": "https://p.scdn.co/mp3-preview/78cea501e3d69a142dc5c1a135988401a992bccc", "youtube_id": "UzcPKP3KipQ", "url": "https://open.spotify.com/track/3SK45LddxlEkzI8OWO9Eyo"}, {"id": 8, "titulo": "Física o química", "titulo_corto": "Física o química", "artista": "Despistaos", "artista_corto": "Despistaos", "ms": 191826, "uri": "spotify:track:79eUc9cUUoUOO1b5znphiU", "preview": "https://p.scdn.co/mp3-preview/b4c4999ae95d730f187cdf933bab4907653dabe0", "youtube_id": "6ikznQPMSv0", "url": "https://open.spotify.com/track/79eUc9cUUoUOO1b5znphiU"}, {"id": 9, "titulo": "Bailemos", "titulo_corto": "Bailemos", "artista": "Dani Fernández", "artista_corto": "Dani Fernández", "ms": 210468, "uri": "spotify:track:5EnaxC9amhXY55ezw87SL8", "preview": "https://p.scdn.co/mp3-preview/e2be05446c2883ade1181d6ce3447719e6d4a4b9", "youtube_id": "sbzX9v1wsew", "url": "https://open.spotify.com/track/5EnaxC9amhXY55ezw87SL8"}, {"id": 10, "titulo": "Una Foto en Blanco y Negro", "titulo_corto": "Una Foto en Blanco y Negro", "artista": "David Otero, Taburete", "artista_corto": "David Otero", "ms": 214093, "uri": "spotify:track:1iBZ1b5ULbGnyhq5Xhpqql", "preview": "https://p.scdn.co/mp3-preview/c64b143f162890180955be14f669f73a815a4b1b", "youtube_id": "5GaAkeaZG30", "url": "https://open.spotify.com/track/1iBZ1b5ULbGnyhq5Xhpqql"}, {"id": 11, "titulo": "Feo Fuerte y Formal", "titulo_corto": "Feo Fuerte y Formal", "artista": "Loquillo Y Los Trogloditas", "artista_corto": "Loquillo Y Los Trogloditas", "ms": 242266, "uri": "spotify:track:24w139jhWNnuQjnlhlzLvi", "preview": "https://p.scdn.co/mp3-preview/2a81034cb0465a8d1d9ea9dddfbae0898f2387e0", "youtube_id": "g3bX--H6Rms", "url": "https://open.spotify.com/track/24w139jhWNnuQjnlhlzLvi"}, {"id": 12, "titulo": "Moriría por vos", "titulo_corto": "Moriría por vos", "artista": "Amaral", "artista_corto": "Amaral", "ms": 227120, "uri": "spotify:track:2Ec0VmnItt52GPU6A9Vya3", "preview": "https://p.scdn.co/mp3-preview/1c9a7f78209b30f98af0cd2e3b8bca6e9dc7a0e0", "youtube_id": "eVc2VDQbV1o", "url": "https://open.spotify.com/track/2Ec0VmnItt52GPU6A9Vya3"}, {"id": 13, "titulo": "Cuando zarpa el amor", "titulo_corto": "Cuando zarpa el amor", "artista": "Camela", "artista_corto": "Camela", "ms": 212400, "uri": "spotify:track:0GzQB5WXavUEU8tfTCAd8m", "preview": "https://p.scdn.co/mp3-preview/85c8d3dcd4d264209ed4b4c58506b527e5999d88", "youtube_id": "POePrzXBI9Q", "url": "https://open.spotify.com/track/0GzQB5WXavUEU8tfTCAd8m"}, {"id": 14, "titulo": "Y volar (con los Caligaris)", "titulo_corto": "Y volar", "artista": "La Pegatina, Los Caligaris", "artista_corto": "La Pegatina", "ms": 189600, "uri": "spotify:track:0vabIwEiZDGml2CyVmGNBX", "preview": "https://p.scdn.co/mp3-preview/8a2d7c1841638213ed6bde6f85c696ba99f4714c", "youtube_id": "BOXEYOGTbFU", "url": "https://open.spotify.com/track/0vabIwEiZDGml2CyVmGNBX"}, {"id": 15, "titulo": "Antiaéreo", "titulo_corto": "Antiaéreo", "artista": "Arde Bogotá", "artista_corto": "Arde Bogotá", "ms": 184000, "uri": "spotify:track:15tDDogDQ8kOcs5b6G2bN5", "preview": "https://p.scdn.co/mp3-preview/4f87ac100501e16bf23b5aa02d842d19fdcfd39f", "youtube_id": "dTycH3871Os", "url": "https://open.spotify.com/track/15tDDogDQ8kOcs5b6G2bN5"}, {"id": 16, "titulo": "A quién le importa", "titulo_corto": "A quién le importa", "artista": "Alaska Y Dinarama", "artista_corto": "Alaska Y Dinarama", "ms": 205306, "uri": "spotify:track:7Eb5AYiiGWItBNddlmxvnh", "preview": "https://p.scdn.co/mp3-preview/2fee8066814b6b5e354acebe93c3404d2081c91e", "youtube_id": "2uQhdDtdXg0", "url": "https://open.spotify.com/track/7Eb5AYiiGWItBNddlmxvnh"}, {"id": 17, "titulo": "Ay Mamá", "titulo_corto": "Ay Mamá", "artista": "Rigoberta Bandini", "artista_corto": "Rigoberta Bandini", "ms": 181120, "uri": "spotify:track:0khVEzctbwmqLvOpg1ecbg", "preview": "https://p.scdn.co/mp3-preview/16f62cfd9492a6cc02d7af20d9a523bb65841367", "youtube_id": "dOF_SUYPMLY", "url": "https://open.spotify.com/track/0khVEzctbwmqLvOpg1ecbg"}, {"id": 18, "titulo": "Me Gustas Tu", "titulo_corto": "Me Gustas Tu", "artista": "Manu Chao", "artista_corto": "Manu Chao", "ms": 239986, "uri": "spotify:track:6b37xrsNCWYIUphFBazqD6", "preview": "https://p.scdn.co/mp3-preview/452081948f544e5d11bd27ba83b02c0b8e219917", "youtube_id": "rs6Y4kZ8qtw", "url": "https://open.spotify.com/track/6b37xrsNCWYIUphFBazqD6"}, {"id": 19, "titulo": "Libre", "titulo_corto": "Libre", "artista": "Nino Bravo", "artista_corto": "Nino Bravo", "ms": 249333, "uri": "spotify:track:1uAjXdRxH2PBCKGSWPagGJ", "preview": "https://p.scdn.co/mp3-preview/354087fa81ab9aaf5ea5e3b287facf1cfea3c3cd", "youtube_id": "4Mtri-QHIWI", "url": "https://open.spotify.com/track/1uAjXdRxH2PBCKGSWPagGJ"}, {"id": 20, "titulo": "DESPECHÁ", "titulo_corto": "DESPECHÁ", "artista": "ROSALÍA", "artista_corto": "ROSALÍA", "ms": 157017, "uri": "spotify:track:5ildQOEKmJuWGl2vRkFdYc", "preview": "https://p.scdn.co/mp3-preview/b38b4cb446595c64bfe4df58af4289c6a55fc031", "youtube_id": "5g2hT4GmAGU", "url": "https://open.spotify.com/track/5ildQOEKmJuWGl2vRkFdYc"}, {"id": 21, "titulo": "Olvídame y Pega la Vuelta", "titulo_corto": "Olvídame y Pega la Vuelta", "artista": "Pimpinela", "artista_corto": "Pimpinela", "ms": 185800, "uri": "spotify:track:4FdwRmlzP5KGM7OewGBYiu", "preview": "https://p.scdn.co/mp3-preview/f9b634da098a82f11456aa3c7ce5d0a06f5b9da5", "youtube_id": "uLvvtQnQw8s", "url": "https://open.spotify.com/track/4FdwRmlzP5KGM7OewGBYiu"}, {"id": 22, "titulo": "Hoy no Me Puedo Levantar", "titulo_corto": "Hoy no Me Puedo Levantar", "artista": "Mecano", "artista_corto": "Mecano", "ms": 200600, "uri": "spotify:track:1YiySJUtmc1VLwB8iNctaC", "preview": "https://p.scdn.co/mp3-preview/cc5a77fe6407cc84c8acd690bd778723b17b9b37", "youtube_id": "zStE005_IwQ", "url": "https://open.spotify.com/track/1YiySJUtmc1VLwB8iNctaC"}, {"id": 23, "titulo": "Vivir Así Es Morir de Amor", "titulo_corto": "Vivir Así Es Morir de Amor", "artista": "Camilo Sesto", "artista_corto": "Camilo Sesto", "ms": 210133, "uri": "spotify:track:3yzHIAzk3zVE1WgspS8W21", "preview": "https://p.scdn.co/mp3-preview/6a1dc976f54856c4e8e912cda783c4c85dea67ac", "youtube_id": "nZShzrtpq6A", "url": "https://open.spotify.com/track/3yzHIAzk3zVE1WgspS8W21"}, {"id": 24, "titulo": "Por la Raja de Tu Falda", "titulo_corto": "Por la Raja de Tu Falda", "artista": "Estopa", "artista_corto": "Estopa", "ms": 202826, "uri": "spotify:track:5OaqffbeQyVVqtnA71Ci7K", "preview": "https://p.scdn.co/mp3-preview/96a3d2d67ffcaa905caddd3bf5cf8f93eb1627ba", "youtube_id": "3gcBSOLrY4k", "url": "https://open.spotify.com/track/5OaqffbeQyVVqtnA71Ci7K"}, {"id": 25, "titulo": "La del Pirata Cojo", "titulo_corto": "La del Pirata Cojo", "artista": "Joaquín Sabina", "artista_corto": "Joaquín Sabina", "ms": 274773, "uri": "spotify:track:5YcnJNBgUcYkPyINuUb2Zb", "preview": "https://p.scdn.co/mp3-preview/fba9f911fd7d33e55c91cfe68308fef24c3d4fcf", "youtube_id": "3bF_llJBApo", "url": "https://open.spotify.com/track/5YcnJNBgUcYkPyINuUb2Zb"}, {"id": 26, "titulo": "Que Apostamos", "titulo_corto": "Que Apostamos", "artista": "Danilo Vaona, Ana Obregón, Ramon Garcia", "artista_corto": "Ana Obregón", "ms": 166840, "uri": "spotify:track:3nQn6kYVhn7x58DgIZIC9X", "preview": "https://p.scdn.co/mp3-preview/0c1d7308896d016859a18bcecab498e790d33d97", "youtube_id": "wwXv5tzTV1Q", "url": "https://open.spotify.com/track/3nQn6kYVhn7x58DgIZIC9X"}, {"id": 27, "titulo": "Mediterraneo", "titulo_corto": "Mediterraneo", "artista": "Joan Manuel Serrat", "artista_corto": "Joan Manuel Serrat", "ms": 205196, "uri": "spotify:track:7Bewui7KtaMzROeteRitRz", "preview": "https://p.scdn.co/mp3-preview/a638a0eac15c363b23608844b0e058f3af890d2a", "youtube_id": "Cx5ENAFTLZg", "url": "https://open.spotify.com/track/7Bewui7KtaMzROeteRitRz"}, {"id": 28, "titulo": "La Guitarra", "titulo_corto": "La Guitarra", "artista": "Los Auténticos Decadentes", "artista_corto": "Los Auténticos Decadentes", "ms": 218493, "uri": "spotify:track:6aPoVnA9UDncMyKgTAicsO", "preview": "https://p.scdn.co/mp3-preview/243c77926f2d8ce3e357fd8d4a6762b797f1e51c", "youtube_id": "ID-iJOw9rLo", "url": "https://open.spotify.com/track/6aPoVnA9UDncMyKgTAicsO"}, {"id": 29, "titulo": "Mi gran noche", "titulo_corto": "Mi gran noche", "artista": "Raphael", "artista_corto": "Raphael", "ms": 180866, "uri": "spotify:track:6Tnnk7MAnZiDx67DJN2hnx", "preview": "https://p.scdn.co/mp3-preview/d4af95c628e970e5a96357d3b1b26db5dc1efe40", "youtube_id": "IQcm_WcyAc4", "url": "https://open.spotify.com/track/6Tnnk7MAnZiDx67DJN2hnx"}, {"id": 30, "titulo": "ZORRA", "titulo_corto": "ZORRA", "artista": "Nebulossa", "artista_corto": "Nebulossa", "ms": 183577, "uri": "spotify:track:4ypCNolz6aRYZPO3UOGp8Z", "preview": "https://p.scdn.co/mp3-preview/9282f511673c6ef9466ac9ae3226c5567cc10e0f", "youtube_id": "vGS2M8Q9KIM", "url": "https://open.spotify.com/track/4ypCNolz6aRYZPO3UOGp8Z"}, {"id": 31, "titulo": "La Gata Bajo la Lluvia", "titulo_corto": "La Gata Bajo la Lluvia", "artista": "Rocío Dúrcal", "artista_corto": "Rocío Dúrcal", "ms": 219106, "uri": "spotify:track:2kfSFdq2h0xLXq01em1zc7", "preview": "https://p.scdn.co/mp3-preview/8869d678b93b2a659433f6491f7bb34d37866a8f", "youtube_id": "lOi4KbGuNJU", "url": "https://open.spotify.com/track/2kfSFdq2h0xLXq01em1zc7"}, {"id": 32, "titulo": "Lo Siento Mi Amor", "titulo_corto": "Lo Siento Mi Amor", "artista": "Rocío Jurado", "artista_corto": "Rocío Jurado", "ms": 228946, "uri": "spotify:track:5AdK2qMM89HU7sMHTG1n8k", "preview": "https://p.scdn.co/mp3-preview/34f69d0f937159f0f93b1288d3046be4460ebd7a", "youtube_id": "pY135rza3W0", "url": "https://open.spotify.com/track/5AdK2qMM89HU7sMHTG1n8k"}, {"id": 33, "titulo": "Ese Hombre", "titulo_corto": "Ese Hombre", "artista": "Rocío Jurado", "artista_corto": "Rocío Jurado", "ms": 269826, "uri": "spotify:track:0P6aGbsjMLZApc00ovM7aw", "preview": "https://p.scdn.co/mp3-preview/f781f3facbd75ae3a87be7596e985018ce4047fa", "youtube_id": "8y6-fvqhVvo", "url": "https://open.spotify.com/track/0P6aGbsjMLZApc00ovM7aw"}, {"id": 34, "titulo": "Todos Me Miran", "titulo_corto": "Todos Me Miran", "artista": "Gloria Trevi", "artista_corto": "Gloria Trevi", "ms": 204906, "uri": "spotify:track:4pmRDyDRRiZ5Pq7hm4WTpb", "preview": "https://p.scdn.co/mp3-preview/d00bf5043e952e343960607876fa6174ab0dc12f", "youtube_id": "MsAAbvwsvK4", "url": "https://open.spotify.com/track/4pmRDyDRRiZ5Pq7hm4WTpb"}, {"id": 35, "titulo": "Se fué", "titulo_corto": "Se fué", "artista": "Laura Pausini", "artista_corto": "Laura Pausini", "ms": 280666, "uri": "spotify:track:5oQadhkuEdEhtdVn0QceyZ", "preview": "https://p.scdn.co/mp3-preview/ca19e3fce74720221356ee5397dc089644cf083e", "youtube_id": "0817ycie-bk", "url": "https://open.spotify.com/track/5oQadhkuEdEhtdVn0QceyZ"}, {"id": 36, "titulo": "Europe's Living A Celebration - Versión Gala Eurovisión", "titulo_corto": "Europe's Living A Celebration", "artista": "Rosa López", "artista_corto": "Rosa López", "ms": 173346, "uri": "spotify:track:0wMCwhZ5feLebVj8hTEkhL", "preview": "https://p.scdn.co/mp3-preview/daa69ba4981c18107de57b0cb3b9084ba2c10ab7", "youtube_id": "YAtUd-GjCyE", "url": "https://open.spotify.com/track/0wMCwhZ5feLebVj8hTEkhL"}, {"id": 37, "titulo": "Cuando Tú Vas", "titulo_corto": "Cuando Tú Vas", "artista": "Chenoa", "artista_corto": "Chenoa", "ms": 198133, "uri": "spotify:track:2bPH3Ph0RHQuugStXcpyRP", "preview": "https://p.scdn.co/mp3-preview/bcb78b505bcfefad33f3987bc5d056f9ae16308a", "youtube_id": "E2N6UahtzK4", "url": "https://open.spotify.com/track/2bPH3Ph0RHQuugStXcpyRP"}, {"id": 38, "titulo": "20 de Enero", "titulo_corto": "20 de Enero", "artista": "La Oreja de Van Gogh", "artista_corto": "La Oreja de Van Gogh", "ms": 223000, "uri": "spotify:track:4XdePl1vOF1cYjTBYeYU9j", "preview": "https://p.scdn.co/mp3-preview/0708e2e20d88fdea1a60228ad97d1f9d7db9c604", "youtube_id": "QmhcdlvUIUY", "url": "https://open.spotify.com/track/4XdePl1vOF1cYjTBYeYU9j"}, {"id": 39, "titulo": "Waterloo", "titulo_corto": "Waterloo", "artista": "ABBA", "artista_corto": "ABBA", "ms": 168960, "uri": "spotify:track:3Dy4REq8O09IlgiwuHQ3sk", "preview": "https://p.scdn.co/mp3-preview/080b052681fc89186ce46d77e96032b53e7f0ee8", "youtube_id": "Sj_9CiNkkn4", "url": "https://open.spotify.com/track/3Dy4REq8O09IlgiwuHQ3sk"}, {"id": 40, "titulo": "Mamma Mia", "titulo_corto": "Mamma Mia", "artista": "ABBA", "artista_corto": "ABBA", "ms": 213266, "uri": "spotify:track:2TxCwUlqaOH3TIyJqGgR91", "preview": "https://p.scdn.co/mp3-preview/b578f8867804a1545b49ef6aea52bd0b8ec766d4", "youtube_id": "unfzfe8f9NI", "url": "https://open.spotify.com/track/2TxCwUlqaOH3TIyJqGgR91"}, {"id": 41, "titulo": "Soy rebelde", "titulo_corto": "Soy rebelde", "artista": "Jeanette", "artista_corto": "Jeanette", "ms": 193133, "uri": "spotify:track:1oaPnvUccVzyjsKFkuE7oA", "preview": "https://p.scdn.co/mp3-preview/270521c9c34e254316e793e1fccfc1b16118fbd0", "youtube_id": "RANXcQXrs-Q", "url": "https://open.spotify.com/track/1oaPnvUccVzyjsKFkuE7oA"}, {"id": 42, "titulo": "Agapimú (feat. Ana Belén)", "titulo_corto": "Agapimú", "artista": "Ojete Calor, Ana Belén", "artista_corto": "Ojete Calor", "ms": 164160, "uri": "spotify:track:59iTRaqCVSG6E382GYghBY", "preview": "https://p.scdn.co/mp3-preview/f8dd06c82ecfc3856b8906050e6ba3e22ca03e6b", "youtube_id": "E4np4dwOrXw", "url": "https://open.spotify.com/track/59iTRaqCVSG6E382GYghBY"}, {"id": 43, "titulo": "Felicidad", "titulo_corto": "Felicidad", "artista": "Al Bano And Romina Power", "artista_corto": "Al Bano & Romina", "ms": 215615, "uri": "spotify:track:05fIQPYkn7kNqSPu2q9s1Q", "preview": "https://p.scdn.co/mp3-preview/b4ff0f00bf4f340b40e86315b6a012a85c675547", "youtube_id": "LAt_Ccb2bJI", "url": "https://open.spotify.com/track/05fIQPYkn7kNqSPu2q9s1Q"}, {"id": 44, "titulo": "Mari Carmen", "titulo_corto": "Mari Carmen", "artista": "La Pegatina", "artista_corto": "La Pegatina", "ms": 145506, "uri": "spotify:track:4KOIPoWgg56YkP12E1aFoQ", "preview": "https://p.scdn.co/mp3-preview/e43de957751ebd2fad397ee1d08a62f0bc553e6e", "youtube_id": "8Vh4YVIOomI", "url": "https://open.spotify.com/track/4KOIPoWgg56YkP12E1aFoQ"}, {"id": 45, "titulo": "Sweet Caroline - Party Remix", "titulo_corto": "Sweet Caroline (Remix)", "artista": "DJ Ötzi", "artista_corto": "DJ Ötzi", "ms": 206613, "uri": "spotify:track:3HTgmcqR7nYtD7EmJ4hOLi", "preview": "https://p.scdn.co/mp3-preview/ddc860ad98044e6b8c9a3b7814e1019676218bf2", "youtube_id": "uOJ6J__L-fo", "url": "https://open.spotify.com/track/3HTgmcqR7nYtD7EmJ4hOLi"}, {"id": 46, "titulo": "Será porque te amo", "titulo_corto": "Será porque te amo", "artista": "DJ Matrix, Matt Joe, Carolina Marquez", "artista_corto": "DJ Matrix", "ms": 165000, "uri": "spotify:track:6evqjBt8Z8IIkRit5NX6QG", "preview": "https://p.scdn.co/mp3-preview/b82441617813c9fa4793f32bb2bf3f1a50263805", "youtube_id": "gOq5KAUCbiI", "url": "https://open.spotify.com/track/6evqjBt8Z8IIkRit5NX6QG"}, {"id": 47, "titulo": "Desátame", "titulo_corto": "Desátame", "artista": "Monica Naranjo", "artista_corto": "Monica Naranjo", "ms": 292400, "uri": "spotify:track:2a7Ufmq13NRMavrBYUN5Ex", "preview": "https://p.scdn.co/mp3-preview/3922142610d7cd5a8bdcf1023154608eb8fbe796", "youtube_id": "jpTOqGZCw10", "url": "https://open.spotify.com/track/2a7Ufmq13NRMavrBYUN5Ex"}, {"id": 48, "titulo": "El universo sobre mí", "titulo_corto": "El universo sobre mí", "artista": "Amaral", "artista_corto": "Amaral", "ms": 249680, "uri": "spotify:track:1jJn6iK6o2Vg7iUKHztRTk", "preview": "https://p.scdn.co/mp3-preview/7d88cc7f18ae1de0c028aed81e32ac7bbe3600ff", "youtube_id": "NFary9e9jo0", "url": "https://open.spotify.com/track/1jJn6iK6o2Vg7iUKHztRTk"}, {"id": 49, "titulo": "Man! I Feel Like A Woman!", "titulo_corto": "Man! I Feel Like A Woman!", "artista": "Shania Twain", "artista_corto": "Shania Twain", "ms": 233414, "uri": "spotify:track:2mqaYmF0XmV8egZB6jQOtN", "preview": "https://p.scdn.co/mp3-preview/2fe1d2c5df34b9ba727acc38db15e7415cd9a23a", "youtube_id": "ZJL4UGSbeFg", "url": "https://open.spotify.com/track/2mqaYmF0XmV8egZB6jQOtN"}, {"id": 50, "titulo": "Mocatriz", "titulo_corto": "Mocatriz", "artista": "Ojete Calor", "artista_corto": "Ojete Calor", "ms": 237228, "uri": "spotify:track:4FpRhJ7lOtetHL1zwZSYuP", "preview": "https://p.scdn.co/mp3-preview/39dfcbfde6a9b94c0a405d49d8c5b25fd9264b36", "youtube_id": "IQWaNjZgBho", "url": "https://open.spotify.com/track/4FpRhJ7lOtetHL1zwZSYuP"}, {"id": 51, "titulo": "¿Y Cómo Es Él?", "titulo_corto": "¿Y Cómo Es Él?", "artista": "José Luis Perales", "artista_corto": "José Luis Perales", "ms": 248000, "uri": "spotify:track:7aSxNjoVoAwNL7HDAKwGtC", "preview": "https://p.scdn.co/mp3-preview/36157c7908032a60e3dacb182617bf48465defab", "youtube_id": "XBA5J0B2Llg", "url": "https://open.spotify.com/track/7aSxNjoVoAwNL7HDAKwGtC"}, {"id": 52, "titulo": "Tú Volverás", "titulo_corto": "Tú Volverás", "artista": "Tessa", "artista_corto": "Tessa", "ms": 243560, "uri": "spotify:track:3rkE8IiFy0z893ZqUzDFLk", "preview": "https://p.scdn.co/mp3-preview/b0ac656fdf24c7a7a84d665ea9f585805f828359", "youtube_id": "82M49-nVY8w", "url": "https://open.spotify.com/track/3rkE8IiFy0z893ZqUzDFLk"}, {"id": 53, "titulo": "La chica yeyé", "titulo_corto": "La chica yeyé", "artista": "Ole Ole", "artista_corto": "Ole Ole", "ms": 151640, "uri": "spotify:track:468rYhT2EhvYSTgiLUJEhg", "preview": "https://p.scdn.co/mp3-preview/1db514b7826f09fb19a34f1dc44364e636e736a7", "youtube_id": "8lHjVcQde2w", "url": "https://open.spotify.com/track/468rYhT2EhvYSTgiLUJEhg"}, {"id": 54, "titulo": "Puedes Contar Conmigo", "titulo_corto": "Puedes Contar Conmigo", "artista": "La Oreja de Van Gogh", "artista_corto": "La Oreja de Van Gogh", "ms": 236786, "uri": "spotify:track:1hbWtHgRDG25DkmxE4I28V", "preview": "https://p.scdn.co/mp3-preview/641802934bcd3ed3804ce1cf973726a1c3a02325", "youtube_id": "4MB0CmrADaU", "url": "https://open.spotify.com/track/1hbWtHgRDG25DkmxE4I28V"}, {"id": 55, "titulo": "Ya Nada Volvera a Ser Como Antes", "titulo_corto": "Ya Nada Volvera a Ser Como Antes", "artista": "El Canto Del Loco", "artista_corto": "El Canto Del Loco", "ms": 175866, "uri": "spotify:track:55BClNby0SuB7MHxp1Tdn8", "preview": "https://p.scdn.co/mp3-preview/b71f1da117ed06c9635a04c26a59d1583ee0fbba", "youtube_id": "5PNlRnz-KU4", "url": "https://open.spotify.com/track/55BClNby0SuB7MHxp1Tdn8"}, {"id": 56, "titulo": "Mañana voy a Burgos", "titulo_corto": "Mañana voy a Burgos", "artista": "La Maravillosa Orquesta del Alcohol", "artista_corto": "La Maravillosa Orquesta del Alcohol", "ms": 144999, "uri": "spotify:track:1b6k2kXclRHK1egSEvf4iv", "preview": "https://p.scdn.co/mp3-preview/4bdfe527275e3cbaa11f3a0df26507d8c336bc42", "youtube_id": "bGoq5ixOpws", "url": "https://open.spotify.com/track/1b6k2kXclRHK1egSEvf4iv"}, {"id": 57, "titulo": "La vida moderna (feat. Love of Lesbian)", "titulo_corto": "La vida moderna", "artista": "Veintiuno, Love of Lesbian", "artista_corto": "Veintiuno", "ms": 193746, "uri": "spotify:track:67oh7LlJZOzQiZ7mM2GtRm", "preview": "https://p.scdn.co/mp3-preview/d53222f05e15037ff9419d1dd255e5b1ffe81033", "youtube_id": "BTViivdQ0_o", "url": "https://open.spotify.com/track/67oh7LlJZOzQiZ7mM2GtRm"}, {"id": 58, "titulo": "Copenhague", "titulo_corto": "Copenhague", "artista": "Vetusta Morla", "artista_corto": "Vetusta Morla", "ms": 303693, "uri": "spotify:track:4bZEZhCq2kqUxnMacXVl5x", "preview": "https://p.scdn.co/mp3-preview/3bd5c7c693ffb412bb77e9fadaa12894a8f7f01a", "youtube_id": "4LEF7m8Ed8U", "url": "https://open.spotify.com/track/4bZEZhCq2kqUxnMacXVl5x"}, {"id": 59, "titulo": "Mira cómo vuelo", "titulo_corto": "Mira cómo vuelo", "artista": "Miss Caffeina", "artista_corto": "Miss Caffeina", "ms": 189360, "uri": "spotify:track:0q26YkYooQjbNyNXzGcHGP", "preview": "https://p.scdn.co/mp3-preview/514e20bf0edd1b069d960bb093ae038bd3f7c385", "youtube_id": "QP2mvrGY94g", "url": "https://open.spotify.com/track/0q26YkYooQjbNyNXzGcHGP"}, {"id": 60, "titulo": "Perra", "titulo_corto": "Perra", "artista": "Rigoberta Bandini", "artista_corto": "Rigoberta Bandini", "ms": 217800, "uri": "spotify:track:5Q27cpHUDQPttnB0xH7oBh", "preview": "https://p.scdn.co/mp3-preview/6436e2b0bbacaae5882b1f1530388a7b404ba8bf", "youtube_id": "3pcBMfJn93Y", "url": "https://open.spotify.com/track/5Q27cpHUDQPttnB0xH7oBh"}, {"id": 61, "titulo": "El cielo no entiende", "titulo_corto": "El cielo no entiende", "artista": "OBK", "artista_corto": "OBK", "ms": 229760, "uri": "spotify:track:648Myn15scOB98wpZ9jd3c", "preview": "https://p.scdn.co/mp3-preview/d7220d7c6b02ddfd90c058edcb4e60c622878121", "youtube_id": "_hrGNQ0k3LA", "url": "https://open.spotify.com/track/648Myn15scOB98wpZ9jd3c"}, {"id": 62, "titulo": "Pa' Llamar Tu Atención (feat. Mc Binn)", "titulo_corto": "Pa' Llamar Tu Atención", "artista": "C. Tangana, Mc Binn", "artista_corto": "C. Tangana", "ms": 177613, "uri": "spotify:track:2vEY3cNwXYxIG4fPAoN14q", "preview": "https://p.scdn.co/mp3-preview/03ad1ae9b8a87880d20063a19b7b5eef1e329b38", "youtube_id": "d0oLWETQS4s", "url": "https://open.spotify.com/track/2vEY3cNwXYxIG4fPAoN14q"}, {"id": 63, "titulo": "Llorando en la Limo (feat. Alizzz)", "titulo_corto": "Llorando en la Limo", "artista": "C. Tangana, Alizzz", "artista_corto": "C. Tangana", "ms": 139354, "uri": "spotify:track:3YURfhPPT7GipmI7pIj0m3", "preview": "https://p.scdn.co/mp3-preview/259f325c7b3bf5b6f35c3ada0100254c3c3f68b7", "youtube_id": "2kiT6MABnUo", "url": "https://open.spotify.com/track/3YURfhPPT7GipmI7pIj0m3"}, {"id": 64, "titulo": "Demasiadas Mujeres", "titulo_corto": "Demasiadas Mujeres", "artista": "C. Tangana", "artista_corto": "C. Tangana", "ms": 153960, "uri": "spotify:track:3GaGWoU1KfVqgl7vnRHP55", "preview": "https://p.scdn.co/mp3-preview/b7b0a48a22cf457a6a881f77a635d732b439760a", "youtube_id": "ZlFri4ez_lE", "url": "https://open.spotify.com/track/3GaGWoU1KfVqgl7vnRHP55"}, {"id": 65, "titulo": "Summercat", "titulo_corto": "Summercat", "artista": "Billie The Vision & The Dancers", "artista_corto": "Billie The Vision & The Dancers", "ms": 182360, "uri": "spotify:track:1uK7U9LJlSdz8Lm5eRn9EM", "preview": "https://p.scdn.co/mp3-preview/39628c8515e6ca5d763985443a1e4c6127f6304c", "youtube_id": "ebqqNqG91XM", "url": "https://open.spotify.com/track/1uK7U9LJlSdz8Lm5eRn9EM"}, {"id": 66, "titulo": "Héroes del Sábado", "titulo_corto": "Héroes del Sábado", "artista": "La Maravillosa Orquesta del Alcohol", "artista_corto": "La Maravillosa Orquesta del Alcohol", "ms": 244767, "uri": "spotify:track:5Wcz0MyZQa7tgPu62WMqzl", "preview": "https://p.scdn.co/mp3-preview/90e379d6c7b61e180b54da6c3fbd25fa706f68bb", "youtube_id": "6MS3Sp2A9cU", "url": "https://open.spotify.com/track/5Wcz0MyZQa7tgPu62WMqzl"}, {"id": 67, "titulo": "Los Tontos - Live at NPR's Tiny Desk", "titulo_corto": "Los Tontos (Tiny Desk)", "artista": "C. Tangana, Kiko Veneno", "artista_corto": "C. Tangana", "ms": 251558, "uri": "spotify:track:7s3ww2P0ShTAFLaVNVd7Rg", "preview": "https://p.scdn.co/mp3-preview/911a57845545eb713ac07de30cb40abcec24b533", "youtube_id": "9TWYdXwnnVo", "url": "https://open.spotify.com/track/7s3ww2P0ShTAFLaVNVd7Rg"}, {"id": 68, "titulo": "Grita", "titulo_corto": "Grita", "artista": "Jarabe De Palo", "artista_corto": "Jarabe De Palo", "ms": 212226, "uri": "spotify:track:7fLmPMKrplrYTE2y2RDvEE", "preview": "https://p.scdn.co/mp3-preview/7d4915e15d7a6385833818d7afe6675632fe60e3", "youtube_id": "21TfnF4m7os", "url": "https://open.spotify.com/track/7fLmPMKrplrYTE2y2RDvEE"}, {"id": 69, "titulo": "Son Sueños", "titulo_corto": "Son Sueños", "artista": "El Canto Del Loco", "artista_corto": "El Canto Del Loco", "ms": 230600, "uri": "spotify:track:0Gb0HHBCpDL3lYqaabpVu8", "preview": "https://p.scdn.co/mp3-preview/816be9415cfed8d3a255839c25ab731b9a094cc1", "youtube_id": "DWoRpJ_MVZk", "url": "https://open.spotify.com/track/0Gb0HHBCpDL3lYqaabpVu8"}, {"id": 70, "titulo": "Una Lluna A L'Aigua - Operación Triunfo 2018", "titulo_corto": "Una Lluna A L'Aigua", "artista": "Miki Núñez", "artista_corto": "Miki Núñez", "ms": 148950, "uri": "spotify:track:1qo345YBFwaOcmQt6Gv8er", "preview": "https://p.scdn.co/mp3-preview/88c65a3796f19731aa8159bbad9fe127a94390c2", "youtube_id": "Zq4RChSqXMo", "url": "https://open.spotify.com/track/1qo345YBFwaOcmQt6Gv8er"}, {"id": 71, "titulo": "Un Veneno", "titulo_corto": "Un Veneno", "artista": "C. Tangana, Niño de Elche", "artista_corto": "C. Tangana", "ms": 193109, "uri": "spotify:track:42C5Bbb4dHwS5OFMvtGkG2", "preview": "https://p.scdn.co/mp3-preview/5c024d9416f8054dcfd4a29cd87baa7517177640", "youtube_id": "h0Tb9VtVzVE", "url": "https://open.spotify.com/track/42C5Bbb4dHwS5OFMvtGkG2"}, {"id": 72, "titulo": "Inevitable", "titulo_corto": "Inevitable", "artista": "Shakira", "artista_corto": "Shakira", "ms": 193453, "uri": "spotify:track:2gxSaoTORdXmNLUpsNFbQk", "preview": "https://p.scdn.co/mp3-preview/200d5acf5bfc4bd437981252771ee066bbba6e8d", "youtube_id": "nYbcVK2jjXc", "url": "https://open.spotify.com/track/2gxSaoTORdXmNLUpsNFbQk"}, {"id": 73, "titulo": "Shallow", "titulo_corto": "Shallow", "artista": "Lady Gaga, Bradley Cooper", "artista_corto": "Lady Gaga", "ms": 215733, "uri": "spotify:track:2VxeLyX666F8uXCJ0dZF8B", "preview": "https://p.scdn.co/mp3-preview/ad2317459e4acec34d54fc34282089bfb58fc9c5", "youtube_id": "bo_efYhYU2A", "url": "https://open.spotify.com/track/2VxeLyX666F8uXCJ0dZF8B"}, {"id": 74, "titulo": "Ester Expósito", "titulo_corto": "Ester Expósito", "artista": "Dani Martín", "artista_corto": "Dani Martín", "ms": 213206, "uri": "spotify:track:4GKjSwmowWO082NGn11wNj", "preview": "https://p.scdn.co/mp3-preview/fa066861e0bbfae26f0c9f1f3413cb3a0b4bf725", "youtube_id": "Ya5Esk0CVv8", "url": "https://open.spotify.com/track/4GKjSwmowWO082NGn11wNj"}, {"id": 75, "titulo": "Todo me da igual", "titulo_corto": "Todo me da igual", "artista": "Pignoise, Taburete", "artista_corto": "Pignoise", "ms": 201603, "uri": "spotify:track:02Eog2P5yGBmQlNqJqnH9Y", "preview": "https://p.scdn.co/mp3-preview/0c69f4fdd467c81e4af555e955dcb3af21d11f31", "youtube_id": "ue-FnsqS5cM", "url": "https://open.spotify.com/track/02Eog2P5yGBmQlNqJqnH9Y"}, {"id": 76, "titulo": "Como Si Fueras a Morir Mañana", "titulo_corto": "Como Si Fueras a Morir Mañana", "artista": "Leiva", "artista_corto": "Leiva", "ms": 240984, "uri": "spotify:track:4aAfLSx9IthpC3Pw5pNk3E", "preview": "https://p.scdn.co/mp3-preview/7846aae3bf4d5c2af364dcc05b408d8dd29eb9ed", "youtube_id": "DMSTr9JOhBE", "url": "https://open.spotify.com/track/4aAfLSx9IthpC3Pw5pNk3E"}, {"id": 77, "titulo": "Los Perros", "titulo_corto": "Los Perros", "artista": "Arde Bogotá", "artista_corto": "Arde Bogotá", "ms": 229876, "uri": "spotify:track:15zPjWfZ6eUFMaL4aD5Gp8", "preview": "https://p.scdn.co/mp3-preview/0debffe7dc1f5ddf5bcf937692d5bd8f6ca8f72e", "youtube_id": "ZEcqxA3sVxQ", "url": "https://open.spotify.com/track/15zPjWfZ6eUFMaL4aD5Gp8"}, {"id": 78, "titulo": "Me Sabe Mal - Remix", "titulo_corto": "Me Sabe Mal (Remix)", "artista": "MARLENA, Bombai", "artista_corto": "MARLENA", "ms": 196969, "uri": "spotify:track:5tyngIB1CqMV6xWIfWRqEi", "preview": "https://p.scdn.co/mp3-preview/de637b13fb28259611919a619672a3d0938a60bc", "youtube_id": "84sejMY8Oe4", "url": "https://open.spotify.com/track/5tyngIB1CqMV6xWIfWRqEi"}, {"id": 79, "titulo": "El Bien", "titulo_corto": "El Bien", "artista": "Viva Suecia", "artista_corto": "Viva Suecia", "ms": 206226, "uri": "spotify:track:6IuZFiKCeyQINqL0Id3xF2", "preview": "https://p.scdn.co/mp3-preview/35df9b4b336f80faefcc4697c9afcd9da3546f2e", "youtube_id": "OYPPY9gZtwo", "url": "https://open.spotify.com/track/6IuZFiKCeyQINqL0Id3xF2"}, {"id": 80, "titulo": "Hablando en plata - 2003 Remastered Version", "titulo_corto": "Hablando en plata", "artista": "Melendi", "artista_corto": "Melendi", "ms": 185066, "uri": "spotify:track:7gHXpZ9RfD5ym9GZWlo35F", "preview": "https://p.scdn.co/mp3-preview/d6d69815046708ae1b174726d5dd57c65ec3bb24", "youtube_id": "nBsEUZGfb2Y", "url": "https://open.spotify.com/track/7gHXpZ9RfD5ym9GZWlo35F"}, {"id": 81, "titulo": "Por verte", "titulo_corto": "Por verte", "artista": "Pignoise, Despistaos", "artista_corto": "Pignoise", "ms": 187007, "uri": "spotify:track:4TAgaHT3t6AsqsiC0sQ1SL", "preview": "https://p.scdn.co/mp3-preview/426fd5db93a5f2a63fd7698f6115decdf32c177c", "youtube_id": "N9EePTYdZdk", "url": "https://open.spotify.com/track/4TAgaHT3t6AsqsiC0sQ1SL"}, {"id": 82, "titulo": "LA SEVILLANA - SEVILLANAS", "titulo_corto": "La Sevillana", "artista": "Omar Montes", "artista_corto": "Omar Montes", "ms": 220354, "uri": "spotify:track:6jsX9MWN6QAchvWZvZKmdR", "preview": "https://p.scdn.co/mp3-preview/9062f2f65c6115b373355f74c3d39bab391dd739", "youtube_id": "GJVtHm7VfRg", "url": "https://open.spotify.com/track/6jsX9MWN6QAchvWZvZKmdR"}, {"id": 83, "titulo": "Tu Calorro", "titulo_corto": "Tu Calorro", "artista": "Estopa", "artista_corto": "Estopa", "ms": 190626, "uri": "spotify:track:0DXI6c9tNWsI4tvUftkQN8", "preview": "https://p.scdn.co/mp3-preview/55576170acdf0ea5234a73eeb8244d1e3356c6f5", "youtube_id": "KV_t_4910OI", "url": "https://open.spotify.com/track/0DXI6c9tNWsI4tvUftkQN8"}, {"id": 84, "titulo": "Carolina - En directo 2000", "titulo_corto": "Carolina (directo)", "artista": "M-Clan", "artista_corto": "M-Clan", "ms": 263679, "uri": "spotify:track:4UtREbGYnd1nZLckEb5y8J", "preview": "https://p.scdn.co/mp3-preview/ed6f92ba2acfb2c5cae244871f962a83ce3ad8b2", "youtube_id": "hEKJnaHwihw", "url": "https://open.spotify.com/track/4UtREbGYnd1nZLckEb5y8J"}, {"id": 85, "titulo": "Todos Los Besos", "titulo_corto": "Todos Los Besos", "artista": "Los Rebujitos", "artista_corto": "Los Rebujitos", "ms": 239146, "uri": "spotify:track:0BQXMBMiFDuRgEp73vLNet", "preview": "https://p.scdn.co/mp3-preview/5ef607d641281cd6ac657799ea3d2a12a4850a53", "youtube_id": "_9pOsNrpY6c", "url": "https://open.spotify.com/track/0BQXMBMiFDuRgEp73vLNet"}, {"id": 86, "titulo": "Miedo", "titulo_corto": "Miedo", "artista": "M-Clan", "artista_corto": "M-Clan", "ms": 297106, "uri": "spotify:track:47oZRFceogtlw8Kcu5UGaj", "preview": "https://p.scdn.co/mp3-preview/ed92c39408f7c755122e59bb890415c5da40e025", "youtube_id": "iWOZ0_0SfmY", "url": "https://open.spotify.com/track/47oZRFceogtlw8Kcu5UGaj"}, {"id": 87, "titulo": "Turnedo", "titulo_corto": "Turnedo", "artista": "Ivan Ferreiro", "artista_corto": "Ivan Ferreiro", "ms": 278333, "uri": "spotify:track:541hgOF71B92Jpg4IU6kyx", "preview": "https://p.scdn.co/mp3-preview/5e7c55ab50fa39f054d14c53808b5f909e165f67", "youtube_id": "tqfZLeHmi30", "url": "https://open.spotify.com/track/541hgOF71B92Jpg4IU6kyx"}, {"id": 88, "titulo": "Paseo", "titulo_corto": "Paseo", "artista": "Estopa", "artista_corto": "Estopa", "ms": 216440, "uri": "spotify:track:6pWeJvzpQR1ihiUSJklOzD", "preview": "https://p.scdn.co/mp3-preview/2d81d82973939260f546d7f6f41c1832b308e46a", "youtube_id": "w3xgfoaD9KA", "url": "https://open.spotify.com/track/6pWeJvzpQR1ihiUSJklOzD"}, {"id": 89, "titulo": "Solo quiero bailar", "titulo_corto": "Solo quiero bailar", "artista": "Zenttric", "artista_corto": "Zenttric", "ms": 184333, "uri": "spotify:track:0HTyWmZkeC8nlGsPhmYt3I", "preview": "https://p.scdn.co/mp3-preview/703c5f9fb48a29f95ef15f9f71476ba6d3b77b05", "youtube_id": "XAmFdx99qC0", "url": "https://open.spotify.com/track/0HTyWmZkeC8nlGsPhmYt3I"}, {"id": 90, "titulo": "Nada que perder", "titulo_corto": "Nada que perder", "artista": "Pignoise", "artista_corto": "Pignoise", "ms": 197600, "uri": "spotify:track:0YSaKC66FGCWLxM9SoQA1f", "preview": "https://p.scdn.co/mp3-preview/742e53bb6fb9760784ec629dd7aad8d17ed2d52a", "youtube_id": "9TSiXgzi-hk", "url": "https://open.spotify.com/track/0YSaKC66FGCWLxM9SoQA1f"}, {"id": 91, "titulo": "It's Raining Men", "titulo_corto": "It's Raining Men", "artista": "Geri Halliwell", "artista_corto": "Geri Halliwell", "ms": 254640, "uri": "spotify:track:7q3qX7Ees3FZtRFJXWgPZs", "preview": "https://p.scdn.co/mp3-preview/e006ed2f49beb55b9e0746f12845cdf77ff536b5", "youtube_id": "JWFcFrrOMPQ", "url": "https://open.spotify.com/track/7q3qX7Ees3FZtRFJXWgPZs"}, {"id": 92, "titulo": "Como una Ola", "titulo_corto": "Como una Ola", "artista": "Rocío Jurado", "artista_corto": "Rocío Jurado", "ms": 261399, "uri": "spotify:track:4x1SuI9nPq9tWeEbaRDUsM", "preview": "https://p.scdn.co/mp3-preview/8b105e598d2b72d1cd7d4d1084329cbf5c868b6a", "youtube_id": "1YMwP8pBIfw", "url": "https://open.spotify.com/track/4x1SuI9nPq9tWeEbaRDUsM"}, {"id": 93, "titulo": "Como yo te amo", "titulo_corto": "Como yo te amo", "artista": "Raphael", "artista_corto": "Raphael", "ms": 279160, "uri": "spotify:track:2N1u2w7dbHt058hi7pIFjW", "preview": "https://p.scdn.co/mp3-preview/2c0ddaf8555edcddc6a9c590cd6d29d8c7adce7a", "youtube_id": "Qe80Szmcxso", "url": "https://open.spotify.com/track/2N1u2w7dbHt058hi7pIFjW"}, {"id": 94, "titulo": "Sobreviviré", "titulo_corto": "Sobreviviré", "artista": "Monica Naranjo", "artista_corto": "Monica Naranjo", "ms": 297640, "uri": "spotify:track:3xGon93gcCARQ4VgYgoirk", "preview": "https://p.scdn.co/mp3-preview/4fec492646110144ff0c87620390b8eca5506276", "youtube_id": "xErS7G3-tCQ", "url": "https://open.spotify.com/track/3xGon93gcCARQ4VgYgoirk"}, {"id": 95, "titulo": "El Principio de algo", "titulo_corto": "El Principio de algo", "artista": "La La Love You, Samuraï", "artista_corto": "La La Love You", "ms": 147907, "uri": "spotify:track:6tZI1nTl6m40HG5Rs7QuHL", "preview": "https://p.scdn.co/mp3-preview/7d1502c08337fcd9f1538ba764eba54c4771a757", "youtube_id": "XH9jnG1Ylwc", "url": "https://open.spotify.com/track/6tZI1nTl6m40HG5Rs7QuHL"}, {"id": 96, "titulo": "Rim Tim Tagi Dim", "titulo_corto": "Rim Tim Tagi Dim", "artista": "Baby Lasagna", "artista_corto": "Baby Lasagna", "ms": 179062, "uri": "spotify:track:5TswDbxMnxptgFTf6ZxvXQ", "preview": "https://p.scdn.co/mp3-preview/ae09dedf617df294dc767e51396a085e158c54c4", "youtube_id": "rO0DPFlrfDs", "url": "https://open.spotify.com/track/5TswDbxMnxptgFTf6ZxvXQ"}, {"id": 97, "titulo": "Exoplaneta", "titulo_corto": "Exoplaneta", "artista": "Arde Bogotá", "artista_corto": "Arde Bogotá", "ms": 232491, "uri": "spotify:track:68PEuXNjodWFts3Ph4BPVv", "preview": "https://p.scdn.co/mp3-preview/6b4904190916adf07148022ad93c9f5e0ec7a36a", "youtube_id": "HZgDUvxHvcw", "url": "https://open.spotify.com/track/68PEuXNjodWFts3Ph4BPVv"}], "orden": [13, 67, 10, 19, 89, 75, 68, 48, 70, 27, 83, 29, 11, 16, 47, 59, 30, 64, 20, 26, 4, 81, 17, 97, 34, 49, 38, 85, 35, 76, 40, 25, 78, 7, 57, 88, 63, 65, 5, 9, 32, 94, 74, 50, 23, 2, 66, 95, 54, 90, 39, 82, 14, 3, 33, 1, 71, 62, 96, 77, 53, 36, 79, 92, 84, 61, 60, 42, 37, 55, 73, 45, 18, 72, 46, 93, 80, 58, 21, 15, 56, 44, 52, 8, 43, 31, 6, 24, 12, 41, 28, 51, 87, 22, 91, 86, 69], "cartones": [{"numero": 1, "codigo": "PAB-001", "ids": [84, 5, 40, 91, 82, 51, 38, 83, 6, 30, 31, 56, 17, 23, 15, 57, 62, 33, 45, 24, 76, 59, 66, 58, 1]}, {"numero": 2, "codigo": "PAB-002", "ids": [86, 12, 10, 87, 81, 69, 93, 27, 43, 25, 7, 8, 53, 22, 13, 96, 71, 77, 74, 95, 64, 92, 94, 61, 28]}, {"numero": 3, "codigo": "PAB-003", "ids": [32, 70, 90, 9, 4, 42, 3, 21, 37, 89, 44, 18, 88, 97, 47, 68, 60, 20, 14, 48, 75, 41, 11, 52, 55]}, {"numero": 4, "codigo": "PAB-004", "ids": [17, 39, 36, 34, 67, 29, 50, 80, 78, 19, 63, 35, 72, 65, 16, 79, 46, 85, 26, 49, 73, 43, 2, 60, 54]}, {"numero": 5, "codigo": "PAB-005", "ids": [38, 87, 3, 37, 86, 46, 82, 26, 10, 49, 36, 6, 89, 78, 61, 64, 41, 76, 50, 21, 52, 1, 96, 42, 55]}, {"numero": 6, "codigo": "PAB-006", "ids": [88, 79, 95, 93, 28, 44, 94, 8, 20, 48, 25, 47, 85, 33, 13, 83, 32, 66, 75, 63, 39, 22, 31, 30, 54]}, {"numero": 7, "codigo": "PAB-007", "ids": [74, 35, 70, 57, 4, 84, 40, 77, 14, 72, 2, 73, 45, 97, 29, 67, 16, 69, 15, 51, 27, 19, 7, 81, 90]}, {"numero": 8, "codigo": "PAB-008", "ids": [92, 88, 3, 18, 24, 91, 5, 59, 9, 68, 65, 58, 11, 75, 53, 56, 34, 23, 15, 80, 70, 71, 29, 12, 62]}, {"numero": 9, "codigo": "PAB-009", "ids": [42, 95, 38, 56, 32, 54, 93, 64, 68, 92, 87, 78, 67, 69, 82, 55, 13, 90, 26, 47, 53, 79, 96, 86, 37]}, {"numero": 10, "codigo": "PAB-010", "ids": [25, 43, 39, 12, 91, 27, 48, 33, 71, 22, 36, 49, 60, 5, 74, 35, 9, 17, 80, 14, 18, 46, 65, 2, 52]}, {"numero": 11, "codigo": "PAB-011", "ids": [59, 58, 84, 4, 7, 28, 94, 23, 72, 61, 63, 16, 20, 50, 57, 44, 40, 6, 19, 45, 51, 11, 24, 8, 62]}, {"numero": 12, "codigo": "PAB-012", "ids": [77, 97, 74, 21, 30, 83, 81, 42, 73, 72, 31, 1, 80, 52, 59, 41, 34, 89, 68, 66, 76, 47, 79, 10, 85]}, {"numero": 13, "codigo": "PAB-013", "ids": [45, 96, 20, 91, 2, 88, 76, 84, 97, 14, 12, 10, 17, 83, 34, 26, 93, 61, 6, 70, 94, 5, 7, 41, 57]}, {"numero": 14, "codigo": "PAB-014", "ids": [58, 69, 90, 81, 89, 35, 27, 67, 56, 86, 4, 77, 18, 75, 71, 23, 28, 22, 54, 85, 44, 43, 40, 82, 63]}, {"numero": 15, "codigo": "PAB-015", "ids": [49, 30, 53, 46, 24, 55, 29, 25, 78, 73, 32, 39, 11, 1, 95, 36, 64, 92, 19, 8, 62, 31, 65, 33, 15]}, {"numero": 16, "codigo": "PAB-016", "ids": [13, 79, 71, 66, 50, 24, 88, 60, 43, 45, 21, 86, 3, 87, 37, 38, 48, 56, 9, 51, 65, 27, 8, 16, 67]}, {"numero": 17, "codigo": "PAB-017", "ids": [97, 37, 19, 70, 72, 35, 2, 73, 23, 39, 77, 78, 61, 26, 5, 49, 91, 54, 93, 22, 30, 4, 58, 21, 66]}, {"numero": 18, "codigo": "PAB-018", "ids": [63, 82, 15, 87, 69, 36, 52, 38, 53, 55, 12, 16, 95, 34, 85, 40, 80, 48, 17, 62, 3, 83, 9, 6, 68]}, {"numero": 19, "codigo": "PAB-019", "ids": [74, 51, 44, 42, 76, 64, 18, 10, 25, 57, 50, 33, 46, 75, 96, 28, 92, 11, 90, 89, 41, 31, 94, 32, 14]}, {"numero": 20, "codigo": "PAB-020", "ids": [81, 57, 29, 65, 94, 13, 28, 38, 33, 71, 62, 91, 7, 45, 47, 1, 58, 56, 60, 78, 59, 84, 36, 20, 80]}, {"numero": 21, "codigo": "PAB-021", "ids": [85, 60, 44, 15, 41, 4, 93, 87, 50, 82, 3, 23, 52, 89, 70, 30, 54, 47, 19, 29, 18, 53, 59, 31, 95]}, {"numero": 22, "codigo": "PAB-022", "ids": [2, 46, 73, 88, 64, 21, 8, 32, 16, 35, 84, 25, 42, 34, 43, 49, 74, 67, 20, 39, 1, 27, 26, 7, 51]}, {"numero": 23, "codigo": "PAB-023", "ids": [11, 69, 37, 5, 13, 72, 61, 66, 9, 81, 86, 12, 55, 83, 6, 97, 40, 14, 76, 77, 63, 75, 48, 22, 92]}, {"numero": 24, "codigo": "PAB-024", "ids": [90, 79, 8, 53, 24, 77, 60, 23, 50, 52, 54, 73, 36, 83, 10, 68, 1, 14, 66, 17, 81, 41, 38, 72, 96]}, {"numero": 25, "codigo": "PAB-025", "ids": [75, 12, 84, 62, 13, 25, 29, 11, 21, 49, 24, 17, 56, 93, 15, 79, 46, 10, 85, 45, 80, 58, 74, 7, 63]}, {"numero": 26, "codigo": "PAB-026", "ids": [42, 33, 82, 47, 43, 94, 67, 31, 4, 65, 9, 92, 48, 37, 68, 78, 32, 44, 91, 39, 57, 55, 96, 18, 5]}, {"numero": 27, "codigo": "PAB-027", "ids": [16, 71, 97, 19, 40, 27, 35, 26, 2, 88, 89, 87, 3, 90, 76, 28, 64, 30, 22, 86, 20, 34, 69, 61, 70]}, {"numero": 28, "codigo": "PAB-028", "ids": [83, 95, 92, 60, 86, 38, 30, 26, 8, 4, 50, 11, 6, 46, 58, 51, 37, 67, 59, 29, 57, 96, 31, 91, 62]}, {"numero": 29, "codigo": "PAB-029", "ids": [84, 10, 17, 64, 71, 65, 81, 24, 55, 61, 9, 72, 73, 28, 97, 77, 74, 88, 3, 22, 23, 76, 27, 39, 45]}, {"numero": 30, "codigo": "PAB-030", "ids": [94, 85, 21, 89, 66, 63, 56, 69, 40, 80, 36, 43, 16, 5, 32, 75, 87, 2, 68, 41, 18, 14, 13, 20, 49]}]};
+let D = window.D;
 const $ = (id) => document.getElementById(id);
-const porId = new Map(D.canciones.map(c => [c.id, c]));
-const TOTAL = D.orden.length;
+let porId = new Map(D.canciones.map(c => [c.id, c]));
+let TOTAL = D.orden.length;
 const NCOL = D.columnas, NFIL = D.filas;
 const TITULO = D.titulo || D.playlist;
 
 let idx = -1;
-let modo = "spotify";
 let card = D.cartones[0];
 
-document.title = "Bingo Musical · " + TITULO;
-$("plName").textContent = TITULO;
+document.title = D.titulo ? "Bingo Musical · " + D.titulo : "Bingo Musical";
+$("plName").textContent = D.titulo ? " · " + D.titulo : "";
 $("tot").textContent = TOTAL;
 
 /* ----------------------- confeti de fondo ---------------------------- */
@@ -388,7 +513,8 @@ function pintarLista(){
     const done = i <= idx;
     filas.push(`<div class="row ${done?"done":""} ${i===idx?"now":""}">
       <span class="dot"></span><span class="n">${String(i+1).padStart(2,"0")}</span>
-      <span class="t">${esc(c.titulo)}</span><span class="ar">${esc(c.artista_corto)}</span></div>`);
+      <span class="t">${esc(c.titulo)}</span><span class="ar">${esc(c.artista_corto)}</span>
+      <button class="mini-btn" data-jump="${id}" title="Hacer sonar esta canción ahora" style="width:28px;height:28px;font-size:11px">▶</button></div>`);
   });
   $("list").innerHTML = filas.length ? filas.join("") : `<div class="row"><span class="t">Sin resultados</span></div>`;
   const activo = $("list").querySelector(".row.now");
@@ -403,13 +529,23 @@ function pintarLista(){
 
 /* --------------------------- comprobar carton ------------------------ */
 const sel = $("cardSel");
-D.cartones.forEach(ct => {
-  const o = document.createElement("option");
-  o.value = ct.numero;
-  o.textContent = `Cartón ${String(ct.numero).padStart(2,"0")} · ${ct.codigo}`;
-  sel.appendChild(o);
-});
-sel.value = card.numero;
+function syncCardOptions(extras){
+  if(Array.isArray(extras)){
+    extras.forEach(ec => {
+      if(!D.cartones.some(c => c.numero === ec.numero)) D.cartones.push(ec);
+    });
+  }
+  const prev = sel.value;
+  sel.innerHTML = "";
+  D.cartones.sort((a,b) => a.numero - b.numero).forEach(ct => {
+    const o = document.createElement("option");
+    o.value = ct.numero;
+    o.textContent = `Cartón ${String(ct.numero).padStart(2,"0")} · ${ct.codigo}`;
+    sel.appendChild(o);
+  });
+  sel.value = prev || String(card.numero);
+}
+syncCardOptions([]);
 sel.addEventListener("change", () => {
   card = D.cartones.find(c => c.numero === Number(sel.value));
   pintarCarton();
@@ -437,6 +573,8 @@ function pintarCarton(){
   const resueltas = lineas.filter(cs => cs.every(x => x.libre || x.done));
   const marcadas = celdas.filter(x => x.libre || x.done).length;
   const bingo = marcadas === celdas.length;
+  const xCompleta = lineas[lineas.length - 1].every(x => x.libre || x.done) &&
+                    lineas[lineas.length - 2].every(x => x.libre || x.done);
   const linea = resueltas.length > 0;
 
   const ganadoras = new Set();
@@ -452,6 +590,8 @@ function pintarCarton(){
   let txt;
   if(bingo){
     txt = `¡BINGO! Cartón ${String(card.numero).padStart(2,"0")} completo (${marcadas}/${celdas.length}).`;
+  } else if(xCompleta){
+    txt = `¡LA X! Cartón ${String(card.numero).padStart(2,"0")} · dos diagonales (${marcadas}/${celdas.length}).`;
   } else if(linea){
     txt = `¡LÍNEA! Cartón ${String(card.numero).padStart(2,"0")} · ${marcadas}/${celdas.length} casillas.`;
   } else {
@@ -484,87 +624,8 @@ function pintarTiempo(){
   $("pfill").style.width = (d ? Math.min(100, audio.currentTime / d * 100) : 0) + "%";
 }
 
-let ytVideo = null;
-
 function cancionActual(){
   return idx >= 0 ? porId.get(D.orden[idx]) : null;
-}
-
-function aplicarModo(){
-  const yt = modo === "youtube";
-  $("tabSpoti").classList.toggle("on", !yt);
-  $("tabYt").classList.toggle("on", yt);
-  $("tabSpoti").setAttribute("aria-pressed", String(!yt));
-  $("tabYt").setAttribute("aria-pressed", String(yt));
-  $("paneSpoti").hidden = yt;
-  $("paneYt").hidden = !yt;
-}
-
-function montarYoutube(c){
-  const box = $("ytbox");
-  box.textContent = "";
-  ytVideo = null;
-
-  // YouTube rechaza los iframes cuando la pagina se sirve desde una IP
-  // (127.0.0.1, 192.168...) o desde file://
-  if(location.protocol === "file:"){
-    box.innerHTML = '<p class="ytmsg">YouTube necesita que el panel se abra con el servidor local.' +
-      '<br>Mira el LEEME: <b>python -m http.server 8777</b></p>';
-    return;
-  }
-  if(location.hostname === "127.0.0.1"){
-    box.innerHTML = '<p class="ytmsg">YouTube no deja reproducir desde <b>127.0.0.1</b>.' +
-      '<br><a href="#" id="irLocalhost">Abrir el panel en localhost →</a></p>';
-    const ir = $("irLocalhost");
-    if(ir) ir.addEventListener("click", (e) => {
-      e.preventDefault();
-      const u = new URL(location.href);
-      u.hostname = "localhost";
-      u.hash = "estado=" + encodeURIComponent(JSON.stringify({idx, orden: D.orden, modo}));
-      location.href = u.toString();
-    });
-    return;
-  }
-  if(/^\d{1,3}(\.\d{1,3}){3}$/.test(location.hostname) || location.hostname.includes(":")){
-    box.innerHTML = '<p class="ytmsg">YouTube no deja reproducir desde una dirección IP.' +
-      '<br>Abre el panel con el nombre del equipo (por ejemplo <b>http://mi-pc:8777</b>).</p>';
-    return;
-  }
-
-  if(!c){
-    box.innerHTML = '<p class="ytmsg">Elige una canción</p>';
-    return;
-  }
-  if(!c.youtube_id){
-    box.innerHTML = '<p class="ytmsg">Esta canción no tiene vídeo</p>';
-    return;
-  }
-  ytVideo = c.youtube_id;
-  const f = document.createElement("iframe");
-  f.src = "https://www.youtube.com/embed/" + encodeURIComponent(c.youtube_id) +
-          "?rel=0&modestbranding=1&playsinline=1&autoplay=0";
-  f.title = c.titulo + " · " + c.artista;
-  f.setAttribute("allow",
-    "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
-  f.setAttribute("allowfullscreen", "");
-  f.referrerPolicy = "strict-origin-when-cross-origin";
-  box.appendChild(f);
-}
-
-function setModo(m){
-  if(m === modo) return;
-  const c = cancionActual();
-  if(m === "youtube" && (!c || !c.youtube_id)) return;
-  modo = m;
-  if(modo === "spotify"){
-    $("ytbox").textContent = "";   // quita el iframe: corta el video
-    ytVideo = null;
-  } else {
-    audio.pause();
-    montarYoutube(c);
-  }
-  aplicarModo();
-  guardar();
 }
 
 const ICONO_PLAY = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
@@ -581,15 +642,8 @@ function cargarAudio(c){
   $("replay").disabled = true;
   $("pfill").style.width = "0%";
   $("ptime").textContent = "0:00";
-  $("tabYt").disabled = !c || !c.youtube_id;
-  $("tabYt").title = !c ? "Vídeo de YouTube"
-    : c.youtube_id ? "Ver el vídeo en YouTube" : "Sin vídeo para esta canción";
 
-  if(!c){
-    if(modo === "youtube"){ modo = "spotify"; aplicarModo(); }
-    montarYoutube(null);
-    return;
-  }
+  if(!c) return;
 
   if(c.preview){
     audio.src = c.preview;
@@ -599,9 +653,6 @@ function cargarAudio(c){
   } else {
     $("ptime").textContent = "sin audio";
   }
-
-  if(!c.youtube_id && modo === "youtube"){ modo = "spotify"; aplicarModo(); }
-  if(modo === "youtube") montarYoutube(c);
 }
 
 audio.addEventListener("play", () => { iconoPlay(true); });
@@ -616,11 +667,20 @@ audio.addEventListener("error", () => {
 });
 
 $("play").addEventListener("click", () => {
+  if(shouldUseTvAudio()){
+    const act = serverPlaying ? "pause" : "play";
+    adminAction({ tipo: "playback", action: act });
+    return;
+  }
   if(!audio.src) return;
   if(audio.paused) audio.play().catch(() => { $("ptime").textContent = "no se pudo"; });
   else audio.pause();
 });
 $("replay").addEventListener("click", () => {
+  if(shouldUseTvAudio()){
+    adminAction({ tipo: "playback", action: "replay" });
+    return;
+  }
   if(!audio.src) return;
   audio.currentTime = 0;
   audio.play().catch(() => {});
@@ -631,33 +691,223 @@ $("pbar").addEventListener("click", (e) => {
   const pct = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
   audio.currentTime = pct * audio.duration;
 });
-$("tabSpoti").addEventListener("click", () => setModo("spotify"));
-$("tabYt").addEventListener("click", () => setModo("youtube"));
 
-/* ---------------------------- controles ------------------------------ */
+/* ---------------------------- controles + servidor ------------------- */
+const PRES_PIN_KEY = "bingo_pin_presentador";
+let presPin = localStorage.getItem(PRES_PIN_KEY) || "";
+let tvCount = 0;
+let audioTarget = "tv";
+let tvShowTitle = false;
+let tvSfx = true;
+let tvShowcase = false;
+let serverPlaying = false;
+let lastClaimIdPres = null;
+let presEs = null;
+
+function shouldUseTvAudio(){
+  return tvCount > 0 && audioTarget === "tv";
+}
+
+async function adminAction(payload){
+  if(!presPin) return;
+  const res = await fetch("/api/admin/accion", {
+    method: "POST",
+    headers: {"Content-Type": "application/json", "x-pin": presPin},
+    body: JSON.stringify(payload)
+  });
+  if(res.status === 401){
+    localStorage.removeItem(PRES_PIN_KEY);
+    presPin = "";
+    $("presPinModal").classList.add("open");
+    return;
+  }
+  const data = await res.json();
+  if(data && data.state) applyServerState(data.state);
+}
+
+function applyServerState(st){
+  const prevIdx = idx;
+  if(Array.isArray(st.orden) && st.orden.length === TOTAL) D.orden = st.orden;
+  idx = st.idx;
+  tvCount = st.tvCount || 0;
+  audioTarget = st.audioTarget || "tv";
+  tvShowTitle = Boolean(st.tvShowTitle);
+  tvSfx = st.tvSfx !== false;
+  tvShowcase = st.tvShowcase || false;
+  serverPlaying = Boolean(st.playback && st.playback.playing);
+
+  if(Array.isArray(st.extraCartones) && st.extraCartones.length){
+    syncCardOptions(st.extraCartones);
+  }
+
+  if(shouldUseTvAudio()){
+    audio.pause();
+    iconoPlay(serverPlaying);
+  }
+
+  $("tvBadge").textContent = tvCount > 0 ? `📺 TV conectada (${tvCount})` : "📱 Sin TV";
+  $("btnAudioTarget").textContent = shouldUseTvAudio() ? "🔊 Audio: TV" : "🔊 Audio: Este móvil";
+  $("btnAudioTarget").classList.toggle("on", shouldUseTvAudio());
+  $("btnTvTitle").textContent = tvShowTitle ? "👁️ TV: Visible" : "👁️ TV: Oculto";
+  $("btnTvTitle").classList.toggle("on", tvShowTitle);
+  $("btnTvSfx").classList.toggle("on", tvSfx);
+  $("btnTvSfx").textContent = tvSfx ? "🔔 SFX" : "🔕 SFX";
+  $("btnTvShowcase").classList.toggle("on", tvShowcase === "dyson");
+  $("btnTvShowcase").textContent = tvShowcase === "dyson" ? "🎁 Ocultar Dyson" : "🎁 Dyson TV";
+  $("btnTvPuzzle").classList.toggle("on", tvShowcase === "puzzle");
+  $("btnTvPuzzle").textContent = tvShowcase === "puzzle" ? "🧩 Ocultar Puzzle" : "🧩 Puzzle TV";
+  $("btnSongsModal").disabled = idx >= 0;
+  $("btnSongsModal").textContent = `🎵 Canciones (${TOTAL})`;
+  const volPct = Math.round(((typeof st.tvVolume === "number" ? st.tvVolume : 1)) * 100);
+  if(document.activeElement !== $("tvVolRange")) $("tvVolRange").value = String(volPct);
+  $("tvVolPct").textContent = volPct + "%";
+
+  // Tarjeta de reclamación en comprobación
+  const rec = st.reclamacion;
+  if(rec){
+    $("claimCard").hidden = false;
+    const tipoLabel = rec.tipo === "bingo" ? "🏆 BINGO" : rec.tipo === "x" ? "❌ LA X" : "🎉 LÍNEA";
+    const who = rec.nombre ? `${esc(rec.nombre)} · ${esc(rec.cartonCodigo)}` : esc(rec.cartonCodigo);
+    $("claimInfo").innerHTML = `${tipoLabel} cantado por <b>${who}</b>`;
+    const v = $("claimVerdict");
+    if(rec.autoValido){
+      v.className = "claim-verdict ok";
+      v.textContent = `✅ VEREDICTO AUTOMÁTICO: ¡VÁLIDO! El cartón ${rec.cartonCodigo} cumple ${rec.tipo.toUpperCase()}.`;
+    } else {
+      v.className = "claim-verdict bad";
+      let msg = `❌ VEREDICTO AUTOMÁTICO: NO VÁLIDO. Le falta(n) ${rec.faltan} canción(es) por sonar.`;
+      if(rec.playerFalseMarks > 0) msg += ` (Marcó ${rec.playerFalseMarks} que aún no han sonado).`;
+      v.textContent = msg;
+    }
+    if(rec.id !== lastClaimIdPres){
+      lastClaimIdPres = rec.id;
+      const found = D.cartones.find(c => c.numero === rec.cartonNumero);
+      if(found){
+        card = found;
+        sel.value = String(found.numero);
+      }
+    }
+  } else {
+    lastClaimIdPres = null;
+    $("claimCard").hidden = true;
+  }
+
+  // Jugadores y alertas
+  const jugs = st.jugadores || [];
+  $("plCount").textContent = jugs.length;
+  $("playersList").innerHTML = jugs.length ? jugs.map(j =>
+    `<div class="pl-row"><b>${esc(j.cartonCodigo)}</b><span>${esc(j.nombre)}</span><span style="color:var(--muted)">(${j.marcadasCount}/25)</span><button class="kick" data-token="${esc(j.token)}" title="Liberar cartón">×</button></div>`
+  ).join("") : `<p class="vacio" style="color:var(--muted);font-size:12px;margin:0">Ningún jugador conectado aún. Comparte el QR.</p>`;
+
+  const an = st.anuncios || [];
+  $("winAlerts").innerHTML = an.slice(0, 4).map(a =>
+    `<div class="win-alert">${a.tipo === "bingo" ? "🏆 ¡BINGO!" : a.tipo === "x" ? "❌ ¡LA X!" : "🎉 ¡LÍNEA!"} ${esc(a.nombre)} · ${esc(a.cartonCodigo)}</div>`
+  ).join("");
+
+  const wonSet = new Set(an.map(a => a.tipo));
+  $("btnCheckLineaTv").disabled = idx < 0 || wonSet.has("linea");
+  $("btnCheckXTv").disabled = idx < 0 || wonSet.has("x");
+  $("btnCheckBingoTv").disabled = idx < 0 || wonSet.has("bingo");
+
+  const rad = st.nextPrizeRadar;
+  if(rad && rad.lideres && rad.lideres.length > 0 && rad.minFaltan !== null){
+    $("nextPrizeRadar").hidden = false;
+    const pName = rad.tipo === "bingo" ? "BINGO" : rad.tipo === "x" ? "LA X" : "LÍNEA";
+    const names = rad.lideres.map(l => `<b>${esc(l.nombre)}</b> (${esc(l.cartonCodigo)})`).join(", ");
+    const extra = rad.totalLideres > rad.lideres.length ? ` y ${rad.totalLideres - rad.lideres.length} más` : "";
+    let faltaTxt;
+    if(rad.minFaltan === 0) faltaTxt = "¡ya lo cumple!";
+    else if(rad.minFaltan === 1) faltaTxt = rad.lideres.length > 1 ? "les falta <b>1</b>" : "le falta <b>1</b>";
+    else faltaTxt = rad.lideres.length > 1 ? `les faltan <b>${rad.minFaltan}</b>` : `le faltan <b>${rad.minFaltan}</b>`;
+    $("nextPrizeRadar").innerHTML = `🎯 Siguiente premio (<b>${pName}</b>): a ${names}${extra} ${faltaTxt}`;
+  } else {
+    $("nextPrizeRadar").hidden = true;
+  }
+
+  if(prevIdx !== idx || !audio.getAttribute("src")){
+    pintarActual();
+    if(!shouldUseTvAudio() && idx >= 0 && st.playback && st.playback.playing && audio.src){
+      audio.play().catch(() => {});
+    }
+  } else {
+    pintarLista();
+    pintarCarton();
+  }
+}
+
+$("playersList").addEventListener("click", (e) => {
+  const btn = e.target.closest(".kick");
+  if(!btn) return;
+  if(!confirm("¿Liberar este cartón para otro jugador?")) return;
+  adminAction({ tipo: "expulsar", token: btn.dataset.token });
+});
+
+$("btnAudioTarget").addEventListener("click", () => {
+  const nextTarget = audioTarget === "tv" ? "presentador" : "tv";
+  adminAction({ tipo: "audio_target", target: nextTarget });
+});
+$("btnTvTitle").addEventListener("click", () => {
+  adminAction({ tipo: "tv_show_title", show: !tvShowTitle });
+});
+$("btnTvSfx").addEventListener("click", () => {
+  adminAction({ tipo: "tv_sfx", sfx: !tvSfx });
+});
+$("btnTvShowcase").addEventListener("click", () => {
+  adminAction({ tipo: "tv_showcase", show: tvShowcase === "dyson" ? false : "dyson" });
+});
+$("btnTvPuzzle").addEventListener("click", () => {
+  adminAction({ tipo: "tv_showcase", show: tvShowcase === "puzzle" ? false : "puzzle" });
+});
+let volTimer = null;
+$("tvVolRange").addEventListener("input", () => {
+  const pct = Number($("tvVolRange").value);
+  $("tvVolPct").textContent = pct + "%";
+  clearTimeout(volTimer);
+  volTimer = setTimeout(() => {
+    adminAction({ tipo: "tv_volume", volume: pct / 100 });
+  }, 80);
+});
+$("btnApproveClaim").addEventListener("click", () => adminAction({ tipo: "aprobar_reclamacion" }));
+$("btnRejectClaim").addEventListener("click", () => adminAction({ tipo: "rechazar_reclamacion" }));
+$("btnCheckLineaTv").addEventListener("click", () => {
+  if(card) adminAction({ tipo: "iniciar_comprobacion", cartonNumero: card.numero, winTipo: "linea" });
+});
+$("btnCheckXTv").addEventListener("click", () => {
+  if(card) adminAction({ tipo: "iniciar_comprobacion", cartonNumero: card.numero, winTipo: "x" });
+});
+$("btnCheckBingoTv").addEventListener("click", () => {
+  if(card) adminAction({ tipo: "iniciar_comprobacion", cartonNumero: card.numero, winTipo: "bingo" });
+});
+
+$("btnQrModal").addEventListener("click", () => {
+  const u = location.origin;
+  $("presQrUrl").textContent = u;
+  $("presQrBox").innerHTML = window.renderQRSvg(u, 220);
+  $("qrModal").classList.add("open");
+});
+$("closeQrModal").addEventListener("click", () => $("qrModal").classList.remove("open"));
+$("copyJoinUrl").addEventListener("click", () => {
+  navigator.clipboard.writeText(location.origin).then(() => {
+    $("copyJoinUrl").textContent = "✅ ¡Copiado!";
+    setTimeout(() => { $("copyJoinUrl").textContent = "📋 Copiar enlace"; }, 1800);
+  }).catch(() => {});
+});
+
 function siguiente(){
   if(idx + 1 >= TOTAL) return;
-  idx++; guardar(); pintarActual();
+  adminAction({ tipo: "siguiente" });
 }
 function anterior(){
   if(idx < 0) return;
-  idx--; guardar(); pintarActual();
+  adminAction({ tipo: "anterior" });
 }
 function reiniciar(){
   if(!confirm("¿Reiniciar la partida? Se desmarcan todas las canciones y se mantiene el mismo orden.")) return;
-  idx = -1; guardar(); pintarActual();
+  adminAction({ tipo: "reiniciar" });
 }
 function mezclar(){
   if(!confirm("¿Empezar una nueva partida? Se mezclan las canciones y se desmarcan todas.")) return;
-  const arr = D.orden.slice();
-  for(let i = arr.length - 1; i > 0; i--){
-    const j = Math.floor(Math.random() * (i + 1));
-    [arr[i], arr[j]] = [arr[j], arr[i]];
-  }
-  D.orden = arr;
-  idx = -1;
-  guardar();
-  pintarActual();
+  adminAction({ tipo: "nueva_partida" });
 }
 
 $("next").addEventListener("click", siguiente);
@@ -665,39 +915,215 @@ $("prev").addEventListener("click", anterior);
 $("reset").addEventListener("click", reiniciar);
 $("shuffle").addEventListener("click", mezclar);
 $("search").addEventListener("input", pintarLista);
+$("list").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-jump]");
+  if(!btn) return;
+  const id = Number(btn.dataset.jump);
+  const c = porId.get(id);
+  if(!c) return;
+  if(!confirm(`¿Hacer sonar ahora "${c.titulo}"?`)) return;
+  adminAction({ tipo: "saltar_a", songId: id });
+});
 
 document.addEventListener("keydown", (e) => {
   if(e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
   if(e.code === "Space" || e.code === "ArrowRight"){ e.preventDefault(); siguiente(); }
   else if(e.code === "ArrowLeft"){ e.preventDefault(); anterior(); }
-  else if(e.key.toLowerCase() === "p" && modo === "spotify"){ $("play").click(); }
+  else if(e.key.toLowerCase() === "p"){ $("play").click(); }
   else if(e.key.toLowerCase() === "r"){ reiniciar(); }
 });
 
-/* Si venimos de 127.0.0.1 con el estado en el hash, lo recuperamos. */
-(function estadoDesdeLaUrl(){
-  const m = location.hash.match(/^#estado=(.+)$/);
-  if(!m) return;
-  try{
-    const s = JSON.parse(decodeURIComponent(m[1]));
-    if(s && Array.isArray(s.orden) && s.orden.length === TOTAL && s.idx >= -1 && s.idx < TOTAL){
-      localStorage.setItem(KEY, JSON.stringify(s));
-    }
-  }catch(e){}
-  history.replaceState(null, "", location.pathname + location.search);
-})();
+/* ----------------------- Editor de canciones ------------------------- */
+let draftSongs = [];
+const editorAudio = $("editorAudio");
+let editorPlayingUrl = "";
 
-cargar();
-
-// En la web publicada los PDF están en la raíz; en local, en salida/.
-if(location.hostname.endsWith("github.io")){
-  $("pdfCartones").href = "cartones.pdf";
-  $("pdfHoja").href = "hoja-de-control.pdf";
-  $("pdfInstrucciones").href = "instrucciones.pdf";
+function stopEditorAudio(){
+  editorAudio.pause();
+  editorAudio.removeAttribute("src");
+  editorPlayingUrl = "";
+  document.querySelectorAll("[data-prev-url]").forEach(b => { b.textContent = "▶"; });
 }
 
-aplicarModo();
+function toggleEditorPreview(url, btn){
+  if(!url) return;
+  if(editorPlayingUrl === url && !editorAudio.paused){
+    stopEditorAudio();
+    return;
+  }
+  stopEditorAudio();
+  editorPlayingUrl = url;
+  editorAudio.src = url;
+  editorAudio.play().catch(() => {});
+  if(btn) btn.textContent = "⏹";
+}
+editorAudio.addEventListener("ended", stopEditorAudio);
+
+function renderDraft(){
+  $("draftCount").textContent = draftSongs.length;
+  $("btnSaveSongs").disabled = draftSongs.length < 25;
+  $("draftList").innerHTML = draftSongs.map((s, i) => {
+    const isPlaying = editorPlayingUrl === s.preview && !editorAudio.paused;
+    return `<div class="s-item"><button data-prev-url="${esc(s.preview)}" title="Probar 30 s">${isPlaying?"⏹":"▶"}</button><span class="st">${i+1}. ${esc(s.titulo)}</span><span class="sa">${esc(s.artista)}</span><button data-del="${i}">×</button></div>`;
+  }).join("");
+}
+$("btnSongsModal").addEventListener("click", () => {
+  if(idx >= 0) return;
+  stopEditorAudio();
+  draftSongs = D.canciones.map(c => ({ titulo: c.titulo, artista: c.artista, preview: c.preview }));
+  $("songsMsg").textContent = "";
+  $("songSearchRes").hidden = true;
+  renderDraft();
+  $("songsModal").classList.add("open");
+});
+$("closeSongsModal").addEventListener("click", () => {
+  stopEditorAudio();
+  $("songsModal").classList.remove("open");
+});
+$("draftList").addEventListener("click", (e) => {
+  const prevBtn = e.target.closest("[data-prev-url]");
+  if(prevBtn){ toggleEditorPreview(prevBtn.dataset.prevUrl, prevBtn); return; }
+  const b = e.target.closest("[data-del]");
+  if(!b) return;
+  draftSongs.splice(Number(b.dataset.del), 1);
+  renderDraft();
+});
+
+async function importSpotify(replace){
+  const u = $("spotiUrlIn").value.trim();
+  if(!u) return;
+  $("songsMsg").textContent = "Importando de Spotify…";
+  const r = await fetch("/api/admin/importar-spotify", {
+    method: "POST",
+    headers: {"Content-Type": "application/json", "x-pin": presPin},
+    body: JSON.stringify({ url: u })
+  });
+  const d = await r.json();
+  if(!r.ok){ $("songsMsg").textContent = d.error || "Error importando"; return; }
+  if(replace) draftSongs = d.tracks;
+  else draftSongs = draftSongs.concat(d.tracks);
+  $("songsMsg").textContent = `Importadas ${d.tracks.length} canciones con audio`;
+  $("spotiUrlIn").value = "";
+  renderDraft();
+}
+$("btnSpotiAdd").addEventListener("click", () => importSpotify(false));
+$("btnSpotiRepl").addEventListener("click", () => importSpotify(true));
+
+async function searchSongs(){
+  const q = $("songSearchIn").value.trim();
+  if(!q) return;
+  $("songsMsg").textContent = "Buscando…";
+  const r = await fetch(`/api/admin/buscar?q=${encodeURIComponent(q)}`, { headers: {"x-pin": presPin} });
+  const d = await r.json();
+  $("songsMsg").textContent = "";
+  const res = d.results || [];
+  $("songSearchRes").hidden = false;
+  $("songSearchRes").innerHTML = res.length ? res.map((s, i) =>
+    `<div class="s-item"><button data-prev-url="${esc(s.preview)}" title="Probar 30 s">▶</button><span class="st">${esc(s.titulo)}</span><span class="sa">${esc(s.artista)}</span><button data-add="${i}">+ Añadir</button></div>`
+  ).join("") : `<div class="s-item"><span class="st">Sin resultados con preview</span></div>`;
+  $("songSearchRes")._res = res;
+}
+$("btnSongSearch").addEventListener("click", searchSongs);
+$("songSearchIn").addEventListener("keydown", (e) => { if(e.key === "Enter") searchSongs(); });
+$("songSearchRes").addEventListener("click", (e) => {
+  const prevBtn = e.target.closest("[data-prev-url]");
+  if(prevBtn){ toggleEditorPreview(prevBtn.dataset.prevUrl, prevBtn); return; }
+  const b = e.target.closest("[data-add]");
+  if(!b) return;
+  const item = ($("songSearchRes")._res || [])[Number(b.dataset.add)];
+  if(!item) return;
+  draftSongs.unshift(item);
+  $("songsMsg").textContent = `Añadida: ${item.titulo}`;
+  renderDraft();
+});
+
+$("btnSaveSongs").addEventListener("click", async () => {
+  $("songsMsg").textContent = "Guardando y generando cartones…";
+  const r = await fetch("/api/admin/canciones", {
+    method: "POST",
+    headers: {"Content-Type": "application/json", "x-pin": presPin},
+    body: JSON.stringify({ canciones: draftSongs })
+  });
+  const d = await r.json();
+  if(!r.ok){ $("songsMsg").textContent = d.error || "Error"; return; }
+  await reloadDataset();
+  stopEditorAudio();
+  $("songsModal").classList.remove("open");
+});
+
+$("btnRestoreSongs").addEventListener("click", async () => {
+  if(!confirm("¿Restaurar las 97 canciones originales?")) return;
+  const r = await fetch("/api/admin/canciones", {
+    method: "POST",
+    headers: {"Content-Type": "application/json", "x-pin": presPin},
+    body: JSON.stringify({ restore: true })
+  });
+  if(r.ok){
+    await reloadDataset();
+    draftSongs = D.canciones.map(c => ({ titulo: c.titulo, artista: c.artista, preview: c.preview }));
+    renderDraft();
+    $("songsMsg").textContent = "Lista original restaurada";
+  }
+});
+
+async function reloadDataset(){
+  const r = await fetch("/api/datos");
+  if(!r.ok) return;
+  D = await r.json();
+  porId = new Map(D.canciones.map(c => [c.id, c]));
+  TOTAL = D.orden.length;
+  $("tot").textContent = TOTAL;
+  card = D.cartones[0];
+  syncCardOptions([]);
+  pintarActual();
+}
+
+function connectPresentador(){
+  if(presEs) presEs.close();
+  presEs = new EventSource(`/api/eventos?role=presentador&pin=${encodeURIComponent(presPin)}`);
+  presEs.addEventListener("state", (ev) => applyServerState(JSON.parse(ev.data)));
+  presEs.addEventListener("reload_data", () => reloadDataset());
+}
+
+async function initPresentador(){
+  if(!presPin){
+    $("presPinModal").classList.add("open");
+    return;
+  }
+  const r = await fetch("/api/auth", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ role: "presentador", pin: presPin })
+  });
+  if(!r.ok){
+    localStorage.removeItem(PRES_PIN_KEY);
+    presPin = "";
+    $("presPinModal").classList.add("open");
+    return;
+  }
+  connectPresentador();
+}
+
+$("presPinBtn").addEventListener("click", async () => {
+  const pin = $("presPinIn").value.trim();
+  const r = await fetch("/api/auth", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ role: "presentador", pin })
+  });
+  if(r.ok){
+    presPin = pin;
+    localStorage.setItem(PRES_PIN_KEY, pin);
+    $("presPinModal").classList.remove("open");
+    connectPresentador();
+  } else {
+    $("presPinErr").textContent = "PIN incorrecto";
+  }
+});
+$("presPinIn").addEventListener("keydown", (e) => { if(e.key === "Enter") $("presPinBtn").click(); });
+
 pintarActual();
+initPresentador();
 </script>
 </body>
 </html>

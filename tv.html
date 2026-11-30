@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bingo Musical · Pantalla TV</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📺</text></svg>">
+<style>
+  :root{
+    --bg:#0d0718; --panel:rgba(255,255,255,.06); --line:rgba(255,255,255,.14);
+    --text:#f7f4ff; --muted:#b1a4cc;
+    --pink:#ff4d80; --orange:#ff9f1c; --teal:#00e0c0; --blue:#5a8cff; --violet:#b46bff; --gold:#ffd166;
+    --font:"Segoe UI",system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html,body{height:100%;margin:0;color:var(--text);font-family:var(--font);overflow:hidden}
+  body{
+    background:linear-gradient(130deg,#18092b 0%,#28093b 28%,#0b1939 62%,#062029 100%);
+    background-size:300% 300%;animation:fondo 26s ease-in-out infinite;
+    padding:24px 32px;display:flex;flex-direction:column
+  }
+  @keyframes fondo{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+  #confettiCanvas{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;pointer-events:none;z-index:75}
+
+  header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand .ico{font-size:40px}
+  h1{margin:0;font-size:34px;font-weight:900;letter-spacing:-.5px;
+     background:linear-gradient(90deg,var(--pink),var(--orange),var(--gold),var(--teal),var(--violet));
+     -webkit-background-clip:text;background-clip:text;color:transparent}
+  .badges{display:flex;gap:12px;align-items:center}
+  .badge{background:var(--panel);border:1px solid var(--line);padding:10px 16px;border-radius:14px;font-size:15px;color:var(--muted)}
+  .badge b{color:var(--text)}
+
+  .main{flex:1;min-height:0;display:grid;grid-template-columns:1.5fr .75fr;gap:24px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:28px;
+        backdrop-filter:blur(12px);box-shadow:0 20px 50px rgba(0,0,0,.35);display:flex;flex-direction:column;min-height:0}
+
+  /* Pre-juego: QR gigante */
+  .lobby{align-items:center;justify-content:center;text-align:center}
+  .qr-big{background:#fff;padding:16px;border-radius:24px;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+  .lobby h2{font-size:28px;margin:20px 0 6px}
+  .url-txt{font-size:20px;color:var(--teal);font-weight:800;margin:0}
+
+  /* En juego */
+  .now-num{font-size:90px;font-weight:900;line-height:1;
+           background:linear-gradient(180deg,var(--gold),var(--orange));
+           -webkit-background-clip:text;background-clip:text;color:transparent}
+  .now-wrap{display:flex;align-items:center;gap:24px}
+  .now-title{font-size:38px;font-weight:900;margin:0;line-height:1.12}
+  .now-artist{font-size:22px;color:var(--muted);margin:8px 0 0}
+
+  .eq{display:flex;gap:7px;align-items:flex-end;height:40px;margin-top:16px}
+  .eq span{width:9px;border-radius:5px;background:linear-gradient(180deg,var(--teal),var(--blue));height:10px;transition:.2s}
+  .eq.on span{animation:eq .75s ease-in-out infinite alternate}
+  .eq.on span:nth-child(2){animation-delay:.15s}
+  .eq.on span:nth-child(3){animation-delay:.3s}
+  .eq.on span:nth-child(4){animation-delay:.45s}
+  .eq.on span:nth-child(5){animation-delay:.2s}
+  .eq.on span:nth-child(6){animation-delay:.35s}
+  .eq.on span:nth-child(7){animation-delay:.1s}
+  @keyframes eq{from{height:8px}to{height:40px}}
+
+  .progress-wrap{margin-top:22px}
+  .progress-meta{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:8px}
+  .progress-meta b{color:var(--text)}
+  .progress-bar{height:14px;border-radius:999px;background:rgba(0,0,0,.38);border:1px solid var(--line);overflow:hidden}
+  .progress-bar span{display:block;height:100%;width:0;border-radius:999px;transition:width .35s;
+                     background:linear-gradient(90deg,var(--teal),var(--blue),var(--violet),var(--pink))}
+
+  .prizes-wall{margin-top:24px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+  .prize-card{padding:18px 20px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+  .prize-card.won{background:linear-gradient(135deg,rgba(255,209,102,.18),rgba(255,77,128,.16));border-color:var(--gold)}
+  .prize-card .ptag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800}
+  .prize-card .pval{margin-top:6px;font-size:20px;font-weight:900;color:var(--text)}
+  .prize-card.won .pval{color:var(--gold)}
+
+  .yt-tv{margin-top:18px;flex:1;min-height:0;border-radius:18px;overflow:hidden;background:#000;position:relative}
+  .yt-tv iframe{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;border:0}
+
+  .recent-box{margin-top:22px;flex:1;overflow:hidden;display:flex;flex-direction:column}
+  .recent-box h3{margin:0 0 12px;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .recent-list{display:flex;flex-direction:column;gap:10px}
+  .rec-item{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:14px;
+            background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+  .rec-n{font-size:20px;font-weight:900;color:var(--gold);min-width:38px}
+  .rec-t{font-size:19px;font-weight:700}
+  .rec-a{font-size:15px;color:var(--muted);margin-left:auto}
+
+  /* Sidebar derecha */
+  .side{display:flex;flex-direction:column;gap:20px;min-height:0}
+  .qr-side{align-items:center;text-align:center;padding:20px}
+  .qr-side .qr-box{background:#fff;padding:10px;border-radius:16px}
+  .qr-side p{margin:10px 0 0;font-size:13px;color:var(--muted)}
+  .players-card{flex:1;min-height:0;overflow:hidden}
+  .players-card h3{margin:0 0 12px;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;overflow:auto}
+  .p-pill{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px}
+  .p-pill b{color:var(--teal)}
+
+  /* Overlays */
+  .overlay{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(10,5,20,.9);backdrop-filter:blur(10px);
+           display:none;align-items:center;justify-content:center;z-index:60;text-align:center;padding:24px}
+  .overlay.open{display:flex}
+  .box{max-width:440px;width:100%;background:#1b112b;border:1px solid var(--line);border-radius:26px;padding:32px}
+  .box h2{margin:0 0 8px;font-size:26px}
+  .box p{margin:0 0 18px;color:var(--muted);font-size:15px}
+  .box input{width:100%;padding:14px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.4);
+             color:var(--text);font-size:24px;letter-spacing:8px;text-align:center;outline:none}
+  .box button{margin-top:16px;width:100%;padding:16px;border-radius:16px;border:none;font-size:18px;font-weight:900;
+              color:#fff;background:linear-gradient(120deg,var(--pink),var(--violet),var(--blue));cursor:pointer}
+  .err{color:#ff7aa2;font-size:13px;min-height:20px;margin-top:8px}
+
+  .check-banner{background:linear-gradient(135deg,rgba(255,159,28,.95),rgba(180,107,255,.95));
+                border:3px solid var(--gold);border-radius:32px;padding:42px 54px;max-width:760px;
+                box-shadow:0 24px 80px rgba(0,0,0,.6);animation:pulseCheck 1.4s ease-in-out infinite}
+  @keyframes pulseCheck{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+  .check-banner h2{font-size:48px;margin:0 0 12px;color:#fff}
+  .check-banner p{font-size:28px;margin:0;font-weight:800;color:var(--gold)}
+  .check-banner .sub-wait{font-size:18px;margin-top:14px;color:rgba(255,255,255,.9);font-weight:600}
+
+  .win-banner{background:linear-gradient(135deg,rgba(255,77,128,.95),rgba(180,107,255,.95));
+              border:3px solid var(--gold);border-radius:32px;padding:42px 54px;max-width:740px;
+              box-shadow:0 24px 80px rgba(0,0,0,.6);animation:pop .4s ease-out}
+  .fail-banner{background:linear-gradient(135deg,rgba(45,30,68,.97),rgba(85,25,52,.97));
+               border:3px solid var(--pink);border-radius:32px;padding:38px 48px;max-width:680px;
+               box-shadow:0 24px 80px rgba(0,0,0,.6);animation:pop .35s ease-out}
+  @keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+  .win-banner h2{font-size:54px;margin:0 0 10px;color:var(--gold)}
+  .win-banner p{font-size:28px;margin:0;font-weight:800;color:#fff}
+  .win-sub{font-size:18px;margin-top:12px;color:rgba(255,255,255,.9);font-weight:600}
+  .fail-banner h2{font-size:46px;margin:0 0 10px;color:#ff9ab8}
+  .fail-banner p{font-size:24px;margin:0;font-weight:700;color:#fff}
+
+  .dyson-stage{display:flex;flex-direction:column;align-items:center;max-width:860px;width:100%;
+               background:radial-gradient(circle at 50% 45%, rgba(123,63,228,.45), rgba(18,10,31,.96) 72%);
+               border:3px solid var(--gold);border-radius:34px;padding:26px 36px 32px;
+               box-shadow:0 24px 90px rgba(0,0,0,.75);animation:pop .4s ease-out}
+  .dyson-stage h2{font-size:42px;margin:0;color:var(--gold);text-shadow:0 4px 20px rgba(255,209,102,.35)}
+  .dyson-stage .dyson-sub{font-size:24px;margin:6px 0 8px;font-weight:900;color:#fff}
+  #dysonCanvas,#puzzleCanvas{width:420px;height:390px;max-width:85vw;max-height:54vh;display:block}
+  .dyson-badge{margin-top:6px;padding:8px 20px;border-radius:999px;background:linear-gradient(90deg,var(--pink),var(--violet));
+               font-size:18px;font-weight:900;color:#fff;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+<header>
+  <div class="brand">
+    <div class="ico">🎵</div>
+    <h1>Bingo Musical</h1>
+  </div>
+  <div class="badges">
+    <div class="badge" id="audioStatus">🔇 Audio pendiente</div>
+    <div class="badge">👥 <b id="pCount">0</b> jugadores</div>
+    <div class="badge">🎤 <b id="sProgress">0 / 97</b></div>
+  </div>
+</header>
+
+<div class="main">
+  <!-- IZQUIERDA: Lobby QR o Canción actual -->
+  <section class="card lobby" id="lobbyView">
+    <div class="qr-big" id="qrBig"></div>
+    <h2>¡Escanea para recibir tu cartón!</h2>
+    <p class="url-txt" id="urlBig"></p>
+  </section>
+
+  <section class="card" id="playView" hidden>
+    <div class="now-wrap">
+      <div class="now-num" id="tvNum">#1</div>
+      <div>
+        <h2 class="now-title" id="tvTitle">Escucha la canción…</h2>
+        <p class="now-artist" id="tvArtist">Adivina y márcala en tu cartón</p>
+        <div class="eq" id="eq"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      </div>
+    </div>
+
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-meta">
+        <span id="playStateLabel">⏸ En pausa</span>
+        <span><b id="pctLabel">0%</b> completado</span>
+      </div>
+      <div class="progress-bar"><span id="pctBar"></span></div>
+    </div>
+
+    <div class="prizes-wall" id="prizesWall">
+      <div class="prize-card" id="prizeLinea">
+        <div class="ptag">🎉 Premio Línea</div>
+        <div class="pval" id="prizeLineaVal">En juego… 🤫</div>
+      </div>
+      <div class="prize-card" id="prizeX">
+        <div class="ptag">❌ Premio X</div>
+        <div class="pval" id="prizeXVal">Premio sorpresa 🎁</div>
+      </div>
+      <div class="prize-card" id="prizeBingo">
+        <div class="ptag">🏆 Gran Premio Bingo</div>
+        <div class="pval" id="prizeBingoVal">Gran premio sorpresa 🏆</div>
+      </div>
+    </div>
+
+    <div class="yt-tv" id="ytTv" hidden></div>
+    <div class="recent-box" id="recentBox" hidden>
+      <h3>Últimas canciones que ya han sonado</h3>
+      <div class="recent-list" id="recentList"></div>
+    </div>
+  </section>
+
+  <!-- DERECHA: QR compacto + jugadores -->
+  <aside class="side">
+    <div class="card qr-side" id="qrSideCard" hidden>
+      <div class="qr-box" id="qrSmall"></div>
+      <p>Únete en <b id="urlSmall"></b></p>
+    </div>
+    <div class="card players-card">
+      <h3>Jugadores en sala</h3>
+      <div class="pills" id="playerPills"></div>
+    </div>
+  </aside>
+</div>
+
+<audio id="tvAudio" preload="none"></audio>
+
+<!-- OVERLAY PIN -->
+<div class="overlay" id="pinOverlay">
+  <div class="box">
+    <h2>📺 Pantalla TV</h2>
+    <p>Introduce el PIN de la TV para conectar y activar el audio</p>
+    <input type="password" id="tvPinIn" inputmode="numeric" maxlength="10" placeholder="••••">
+    <div class="err" id="tvPinErr"></div>
+    <button id="tvPinBtn">Conectar TV y activar audio</button>
+  </div>
+</div>
+
+<!-- OVERLAY ACTIVAR AUDIO -->
+<div class="overlay" id="audioOverlay">
+  <div class="box">
+    <h2>🔊 Audio de la TV</h2>
+    <p>Pulsa una vez para permitir que la TV reproduzca la música automáticamente</p>
+    <button id="unlockAudioBtn">🔊 Activar audio de la TV</button>
+  </div>
+</div>
+
+<!-- OVERLAY EN COMPROBACIÓN -->
+<div class="overlay" id="checkOverlay" style="background:rgba(10,5,20,.78)">
+  <div class="check-banner">
+    <h2 id="checkKind">🔍 ¡LÍNEA EN COMPROBACIÓN!</h2>
+    <p id="checkWho">Cartón PAB-004</p>
+    <div class="sub-wait">El presentador está comprobando el cartón…</div>
+  </div>
+</div>
+
+<!-- OVERLAY CELEBRACIÓN LÍNEA -->
+<div class="overlay" id="winOverlay" style="background:rgba(10,5,20,.72)">
+  <div class="win-banner">
+    <h2 id="winKind">🎉 ¡LÍNEA!</h2>
+    <p id="winWho">Laura · Cartón PAB-004</p>
+    <div class="win-sub" id="winSub"></div>
+  </div>
+</div>
+
+<!-- OVERLAY PREMIO 3D (ESCAPARATE / X / BINGO) -->
+<div class="overlay" id="dysonOverlay" style="background:rgba(10,5,20,.82)">
+  <div class="dyson-stage">
+    <h2 id="dysonTitle">✨ GRAN PREMIO DEL BINGO ✨</h2>
+    <div class="dyson-sub" id="dysonWho">DYSON V8</div>
+    <canvas id="dysonCanvas"></canvas>
+    <canvas id="puzzleCanvas" hidden></canvas>
+    <div class="dyson-badge" id="dysonBadge">ASPIRADORA SIN CABLE · 360°</div>
+  </div>
+</div>
+
+<!-- OVERLAY FALSA ALARMA -->
+<div class="overlay" id="failOverlay" style="background:rgba(10,5,20,.72)">
+  <div class="fail-banner">
+    <h2 id="failKind">😅 ¡FALSA ALARMA!</h2>
+    <p id="failWho">Cartón PAB-004 · ¡Seguimos jugando!</p>
+  </div>
+</div>
+
+<script src="/qr.js"></script>
+<script src="/three.min.js"></script>
+<script src="/dyson3d.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const PIN_KEY = "bingo_pin_tv";
+let tvPin = localStorage.getItem(PIN_KEY) || "";
+let audioUnlocked = false;
+let audioCtx = null;
+let tvSfx = true;
+let tvVolume = 1;
+let lastSongIdx = -1;
+let lastSeq = -1;
+let lastClaimId = null;
+let es = null;
+let dysonCtrl = window.mountDyson3D ? window.mountDyson3D($("dysonCanvas")) : { start(){}, stop(){} };
+let puzzleCtrl = window.mountPuzzle3D ? window.mountPuzzle3D($("puzzleCanvas")) : { start(){}, stop(){} };
+let dysonWinTimer = null;
+let dysonWinActive = false;
+
+function show3DPrize(kind, title, who, badge){
+  $("dysonTitle").textContent = title;
+  $("dysonWho").textContent = who;
+  $("dysonBadge").textContent = badge;
+  if(kind === "puzzle"){
+    $("dysonCanvas").hidden = true;
+    $("puzzleCanvas").hidden = false;
+    dysonCtrl.stop();
+    puzzleCtrl.start();
+  } else {
+    $("puzzleCanvas").hidden = true;
+    $("dysonCanvas").hidden = false;
+    puzzleCtrl.stop();
+    dysonCtrl.start();
+  }
+  $("dysonOverlay").classList.add("open");
+}
+function hide3DPrize(){
+  $("dysonOverlay").classList.remove("open");
+  dysonCtrl.stop();
+  puzzleCtrl.stop();
+}
+
+const joinUrl = location.origin;
+$("urlBig").textContent = joinUrl.replace(/^https?:\/\//, "");
+$("urlSmall").textContent = joinUrl.replace(/^https?:\/\//, "");
+$("qrBig").innerHTML = window.renderQRSvg(joinUrl, 240);
+$("qrSmall").innerHTML = window.renderQRSvg(joinUrl, 130);
+
+const esc = (s) => String(s).replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+
+/* -------------------- Confeti animado -------------------- */
+const cCanvas = $("confettiCanvas");
+const cCtx = cCanvas.getContext("2d");
+let confettiParts = [];
+let confettiAnim = null;
+
+function launchConfetti(durationMs = 5500){
+  cCanvas.width = window.innerWidth;
+  cCanvas.height = window.innerHeight;
+  const colors = ["#ff4d80","#ff9f1c","#ffd166","#00e0c0","#5a8cff","#b46bff"];
+  confettiParts = Array.from({length: 140}, () => ({
+    x: Math.random() * cCanvas.width,
+    y: Math.random() * -cCanvas.height * 0.6,
+    w: 7 + Math.random() * 8,
+    h: 5 + Math.random() * 6,
+    vx: (Math.random() - 0.5) * 4,
+    vy: 3 + Math.random() * 5,
+    rot: Math.random() * Math.PI * 2,
+    vrot: (Math.random() - 0.5) * 0.2,
+    color: colors[Math.floor(Math.random() * colors.length)],
+  }));
+  const endAt = performance.now() + durationMs;
+  if(confettiAnim) cancelAnimationFrame(confettiAnim);
+  function tick(now){
+    cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+    if(now > endAt){ confettiParts = []; return; }
+    for(const p of confettiParts){
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vrot;
+      if(p.y > cCanvas.height + 20){ p.y = -10; p.x = Math.random() * cCanvas.width; }
+      cCtx.save();
+      cCtx.translate(p.x, p.y);
+      cCtx.rotate(p.rot);
+      cCtx.fillStyle = p.color;
+      cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      cCtx.restore();
+    }
+    confettiAnim = requestAnimationFrame(tick);
+  }
+  confettiAnim = requestAnimationFrame(tick);
+}
+
+/* -------------------- Efectos de sonido (Web Audio) -------------------- */
+function ensureCtx(){
+  if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if(audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+  return audioCtx;
+}
+
+function playTone(freq, startOffset, dur, type = "triangle", gainPeak = 0.22){
+  if(!audioUnlocked || !tvSfx) return;
+  try{
+    const ctx = ensureCtx();
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, ctx.currentTime + startOffset);
+    g.gain.setValueAtTime(0.001, ctx.currentTime + startOffset);
+    g.gain.exponentialRampToValueAtTime(gainPeak * Math.max(0.2, tvVolume), ctx.currentTime + startOffset + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + startOffset + dur);
+    osc.connect(g); g.connect(ctx.destination);
+    osc.start(ctx.currentTime + startOffset);
+    osc.stop(ctx.currentTime + startOffset + dur + 0.02);
+  }catch{}
+}
+
+function sfxSuspense(){
+  playTone(440, 0, 0.14, "sine", 0.22);
+  playTone(554, 0.14, 0.14, "sine", 0.22);
+  playTone(659, 0.28, 0.28, "sine", 0.25);
+}
+
+function sfxWin(isBingo){
+  const notes = isBingo ? [523, 659, 784, 1046, 1318] : [523, 659, 784, 1046];
+  notes.forEach((f, i) => playTone(f, i * 0.11, i === notes.length - 1 ? 0.5 : 0.16, "triangle", 0.28));
+}
+
+function sfxFail(){
+  playTone(330, 0, 0.22, "sawtooth", 0.14);
+  playTone(293, 0.24, 0.22, "sawtooth", 0.14);
+  playTone(261, 0.48, 0.45, "sawtooth", 0.14);
+}
+
+function unlockAudio(){
+  const a = $("tvAudio");
+  a.muted = false;
+  a.volume = tvVolume;
+  try{
+    const ctx = ensureCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    gain.gain.value = 0;
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.05);
+  }catch{}
+  audioUnlocked = true;
+  $("audioOverlay").classList.remove("open");
+  $("audioStatus").textContent = "🔊 Audio TV activo";
+}
+
+function handlePlayback(st){
+  const a = $("tvAudio");
+  tvVolume = typeof st.tvVolume === "number" ? st.tvVolume : 1;
+  tvSfx = st.tvSfx !== false;
+  a.volume = tvVolume;
+
+  const isTvTarget = st.audioTarget !== "presentador";
+  if(!isTvTarget || st.idx < 0 || !st.currentSong){
+    a.pause();
+    $("eq").classList.remove("on");
+    $("recentBox").hidden = true;
+    return;
+  }
+
+  const songChanged = st.idx !== lastSongIdx;
+  const seqChanged = st.playback && st.playback.seq !== lastSeq;
+
+  $("recentBox").hidden = !st.tvShowTitle;
+
+  if(songChanged){
+    a.pause();
+    if(st.currentSong.preview){
+      a.src = st.currentSong.preview;
+      a.load();
+    } else {
+      a.removeAttribute("src");
+    }
+  }
+  if(seqChanged || songChanged){
+    if(st.playback && st.playback.action === "replay"){
+      a.currentTime = 0;
+    }
+    if(audioUnlocked && st.playback && st.playback.playing && st.currentSong.preview){
+      a.play().catch(() => {});
+    } else if(!st.playback || !st.playback.playing){
+      a.pause();
+    }
+  }
+  $("eq").classList.toggle("on", Boolean(st.playback && st.playback.playing && st.currentSong.preview));
+
+  lastSongIdx = st.idx;
+  if(st.playback) lastSeq = st.playback.seq;
+}
+
+function renderState(st){
+  $("pCount").textContent = st.jugadoresCount;
+  const doneCount = Math.max(0, st.idx + 1);
+  $("sProgress").textContent = `${doneCount} / ${st.total}`;
+  const pct = Math.round((doneCount / st.total) * 100);
+  $("pctLabel").textContent = pct + "%";
+  $("pctBar").style.width = pct + "%";
+
+  const isPlaying = Boolean(st.playback && st.playback.playing);
+  $("playStateLabel").textContent = isPlaying ? "▶ Sonando ahora…" : "⏸ En pausa";
+
+  if(st.audioTarget === "presentador"){
+    $("audioStatus").textContent = "📱 Audio en presentador";
+  } else if(audioUnlocked){
+    $("audioStatus").textContent = `🔊 Audio TV ${Math.round((st.tvVolume ?? 1) * 100)}%`;
+  }
+
+  // Muro de premios
+  const anuncios = st.anuncios || [];
+  const winLinea = anuncios.find(a => a.tipo === "linea");
+  const winX = anuncios.find(a => a.tipo === "x");
+  const winBingo = anuncios.find(a => a.tipo === "bingo");
+  $("prizeLinea").classList.toggle("won", Boolean(winLinea));
+  $("prizeLineaVal").textContent = winLinea ? `${winLinea.nombre} (${winLinea.cartonCodigo})` : "En juego… 🤫";
+  $("prizeX").classList.toggle("won", Boolean(winX));
+  $("prizeXVal").textContent = winX ? `${winX.nombre} · ¡CUADRO PUZZLE!` : "Premio sorpresa 🎁";
+  $("prizeBingo").classList.toggle("won", Boolean(winBingo));
+  $("prizeBingoVal").textContent = winBingo ? `${winBingo.nombre} · ¡DYSON V8!` : "Gran premio sorpresa 🏆";
+
+  // Escaparate 3D controlado por el presentador
+  if(!dysonWinActive){
+    if(st.tvShowcase === "dyson"){
+      show3DPrize("dyson", "✨ GRAN PREMIO DEL BINGO ✨", "DYSON V8", "SIN CABLES Y CON MÁS FUERZA QUE TUS EXCUSAS · ¡A POR EL BINGO!");
+    } else if(st.tvShowcase === "puzzle"){
+      show3DPrize("puzzle", "✨ PREMIO DE LA X ✨", "CUADRO PUZZLE", "YA VIENE MONTADO (SIN SUFRIR) · ¡HAZ LA X!");
+    } else {
+      hide3DPrize();
+    }
+  }
+
+  if(st.idx < 0){
+    $("lobbyView").hidden = false;
+    $("playView").hidden = true;
+    $("qrSideCard").hidden = true;
+  } else {
+    $("lobbyView").hidden = true;
+    $("playView").hidden = false;
+    $("qrSideCard").hidden = false;
+    $("tvNum").textContent = `#${st.idx + 1}`;
+    if(st.tvShowTitle && st.currentSong && st.currentSong.titulo){
+      $("tvTitle").textContent = st.currentSong.titulo;
+      $("tvArtist").textContent = st.currentSong.artista || "";
+    } else {
+      $("tvTitle").textContent = "🎵 Escucha la canción…";
+      $("tvArtist").textContent = "Adivina y márcala en tu cartón";
+    }
+    if(st.tvShowTitle){
+      $("recentBox").hidden = false;
+      $("recentList").innerHTML = (st.recentSongs || []).map(r =>
+        `<div class="rec-item"><span class="rec-n">#${r.n}</span><span class="rec-t">${esc(r.titulo)}</span><span class="rec-a">${esc(r.artista)}</span></div>`
+      ).join("") || `<p style="color:var(--muted)">Aquí irán saliendo las canciones anteriores…</p>`;
+    } else {
+      $("recentBox").hidden = true;
+      $("recentList").innerHTML = "";
+    }
+  }
+
+  // Overlay En comprobación
+  if(st.reclamacion){
+    const r = st.reclamacion;
+    $("checkKind").textContent = r.tipo === "bingo" ? "🔍 ¡BINGO EN COMPROBACIÓN!"
+      : r.tipo === "x" ? "🔍 ¡LA X EN COMPROBACIÓN!"
+      : "🔍 ¡LÍNEA EN COMPROBACIÓN!";
+    $("checkWho").textContent = r.nombre ? `${r.nombre} · Cartón ${r.cartonCodigo}` : `Cartón ${r.cartonCodigo}`;
+    $("checkOverlay").classList.add("open");
+    if(r.id !== lastClaimId){
+      lastClaimId = r.id;
+      sfxSuspense();
+    }
+  } else {
+    lastClaimId = null;
+    $("checkOverlay").classList.remove("open");
+  }
+
+  $("playerPills").innerHTML = (st.jugadores || []).map(j =>
+    `<span class="p-pill">${esc(j.nombre)} · <b>${esc(j.cartonCodigo)}</b></span>`
+  ).join("") || `<span style="color:var(--muted);font-size:14px">Esperando jugadores…</span>`;
+
+  handlePlayback(st);
+}
+
+const LINEA_JOKES = [
+  "Premio: ¡Un aplauso atronador y 0 € libres de impuestos! 👏",
+  "Premio: ¡El respeto eterno de la sala! (La Dyson sigue en juego)",
+  "Premio: ¡Un abrazo psicológico y derecho a presumir! 🤝",
+];
+const X_JOKES = [
+  "🧩 CUADRO PUZZLE · ¡Ya viene montado, no hay que sufrir!",
+  "🧩 CUADRO PUZZLE · ¡Suerte metiéndolo en el maletero!",
+  "🧩 CUADRO PUZZLE · ¡Arte de museo listo para tu salón!",
+];
+const BINGO_JOKES = [
+  "🎁 DYSON V8 · ¡Se acabó el barrer como en 1995!",
+  "🎁 DYSON V8 · ¡Tu suelo va a brillar más que tu futuro!",
+  "🎁 DYSON V8 · ¡Ya no tienes excusa para no pasar la aspiradora!",
+];
+
+function pickJoke(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+
+function showWin(a){
+  $("checkOverlay").classList.remove("open");
+  $("failOverlay").classList.remove("open");
+  if(a.tipo === "bingo"){
+    dysonWinActive = true;
+    clearTimeout(dysonWinTimer);
+    show3DPrize("dyson", "🏆 ¡BINGO! ¡TENEMOS GANADOR! 🏆", `${a.nombre} · Cartón ${a.cartonCodigo}`, pickJoke(BINGO_JOKES));
+    launchConfetti(8000);
+    sfxWin(true);
+    dysonWinTimer = setTimeout(() => {
+      dysonWinActive = false;
+      hide3DPrize();
+    }, 14000);
+    return;
+  }
+  if(a.tipo === "x"){
+    dysonWinActive = true;
+    clearTimeout(dysonWinTimer);
+    show3DPrize("puzzle", "❌ ¡LA X! ¡TENEMOS GANADOR! ❌", `${a.nombre} · Cartón ${a.cartonCodigo}`, pickJoke(X_JOKES));
+    launchConfetti(6500);
+    sfxWin(false);
+    dysonWinTimer = setTimeout(() => {
+      dysonWinActive = false;
+      hide3DPrize();
+    }, 11000);
+    return;
+  }
+  $("winKind").textContent = "🎉 ¡LÍNEA!";
+  $("winWho").textContent = `${a.nombre} · Cartón ${a.cartonCodigo}`;
+  $("winSub").textContent = pickJoke(LINEA_JOKES);
+  $("winOverlay").classList.add("open");
+  launchConfetti(5500);
+  sfxWin(false);
+  setTimeout(() => $("winOverlay").classList.remove("open"), 7500);
+}
+
+function showFail(r){
+  $("checkOverlay").classList.remove("open");
+  $("failKind").textContent = "😅 ¡FALSA ALARMA!";
+  const who = r.nombre ? `${r.nombre} (${r.cartonCodigo})` : `Cartón ${r.cartonCodigo}`;
+  $("failWho").textContent = `${who} · ¡Seguimos jugando!`;
+  $("failOverlay").classList.add("open");
+  sfxFail();
+  setTimeout(() => $("failOverlay").classList.remove("open"), 4000);
+}
+
+$("winOverlay").addEventListener("click", () => $("winOverlay").classList.remove("open"));
+$("failOverlay").addEventListener("click", () => $("failOverlay").classList.remove("open"));
+$("dysonOverlay").addEventListener("click", () => {
+  dysonWinActive = false;
+  hide3DPrize();
+});
+
+function connectTv(){
+  if(es) es.close();
+  es = new EventSource(`/api/eventos?role=tv&pin=${encodeURIComponent(tvPin)}`);
+  es.addEventListener("state", (ev) => renderState(JSON.parse(ev.data)));
+  es.addEventListener("anuncio", (ev) => showWin(JSON.parse(ev.data)));
+  es.addEventListener("rechazo", (ev) => showFail(JSON.parse(ev.data)));
+  es.onerror = () => {};
+}
+
+async function init(){
+  if(!tvPin){
+    $("pinOverlay").classList.add("open");
+    return;
+  }
+  const r = await fetch("/api/auth", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ role: "tv", pin: tvPin })
+  });
+  if(!r.ok){
+    localStorage.removeItem(PIN_KEY);
+    tvPin = "";
+    $("pinOverlay").classList.add("open");
+    return;
+  }
+  $("audioOverlay").classList.add("open");
+  connectTv();
+}
+
+$("tvPinBtn").addEventListener("click", async () => {
+  const pin = $("tvPinIn").value.trim();
+  const r = await fetch("/api/auth", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ role: "tv", pin })
+  });
+  if(r.ok){
+    tvPin = pin;
+    localStorage.setItem(PIN_KEY, pin);
+    $("pinOverlay").classList.remove("open");
+    unlockAudio();
+    connectTv();
+  } else {
+    $("tvPinErr").textContent = "PIN incorrecto";
+  }
+});
+$("tvPinIn").addEventListener("keydown", (e) => { if(e.key === "Enter") $("tvPinBtn").click(); });
+$("unlockAudioBtn").addEventListener("click", unlockAudio);
+
+init();
+</script>
+</body>
+</html>

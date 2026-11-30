@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Bingo Musical</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎵</text></svg>">
+<style>
+  :root{
+    --bg:#120a1f; --panel:rgba(255,255,255,.06); --line:rgba(255,255,255,.13);
+    --text:#f7f4ff; --muted:#a99cc4;
+    --pink:#ff4d80; --orange:#ff9f1c; --teal:#00e0c0; --blue:#5a8cff; --violet:#b46bff; --gold:#ffd166;
+    --font:"Segoe UI",system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none!important}
+  html,body{min-height:100%;margin:0;color:var(--text);font-family:var(--font)}
+  body{
+    background:linear-gradient(130deg,#1a0a2e 0%,#2a0a3d 30%,#0d1b3d 65%,#07222b 100%);
+    background-size:300% 300%;animation:fondo 26s ease-in-out infinite;
+    padding:12px 12px 32px;
+  }
+  @keyframes fondo{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  #confettiCanvas{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;pointer-events:none;z-index:75}
+  .wrap{max-width:540px;margin:0 auto}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;
+        backdrop-filter:blur(10px);box-shadow:0 16px 36px rgba(0,0,0,.32)}
+
+  h1{margin:0;font-size:26px;font-weight:900;letter-spacing:-.4px;
+     background:linear-gradient(90deg,var(--pink),var(--orange),var(--gold),var(--teal),var(--violet));
+     background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{margin:4px 0 0;color:var(--muted);font-size:13px}
+
+  .join-box{margin-top:24px;text-align:center}
+  .join-box .ico{font-size:52px;margin-bottom:6px}
+  .join-box input{width:100%;margin-top:16px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);
+                  background:rgba(0,0,0,.35);color:var(--text);font-size:16px;font-family:inherit;outline:none;text-align:center}
+  .join-box input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,224,192,.2)}
+
+  button{font-family:inherit;font-weight:800;border-radius:14px;border:1px solid var(--line);
+         background:rgba(255,255,255,.08);color:var(--text);padding:12px 16px;font-size:15px;cursor:pointer;transition:.15s}
+  button:active{transform:scale(.97)}
+  button.primary{width:100%;margin-top:12px;border:none;padding:15px;font-size:17px;color:#fff;
+                 background:linear-gradient(120deg,var(--pink),var(--violet) 55%,var(--blue));
+                 box-shadow:0 10px 26px rgba(255,77,128,.35)}
+  button:disabled{opacity:.35;cursor:not-allowed;transform:none}
+
+  .roles{margin-top:24px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .role-btn{font-size:12px;padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.04);color:var(--muted)}
+  .role-btn:hover{color:var(--text);border-color:rgba(255,255,255,.28)}
+
+  /* Vista tablero */
+  .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+  .top-left{display:flex;align-items:center;gap:8px}
+  .top-left h1{font-size:20px}
+  .conn-dot{font-size:11px;color:var(--muted)}
+  .pill{display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.35);border:1px solid var(--line);
+        padding:6px 11px;border-radius:999px;font-size:12px;color:var(--muted)}
+  .pill b{color:var(--gold)}
+  .meta-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+  .meta-row b{color:var(--text)}
+  .hot-badge{background:rgba(255,159,28,.18);border:1px solid var(--orange);color:var(--gold);padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800}
+
+  .board{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  .cell{
+    background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:11px;
+    min-height:74px;padding:6px 4px;display:flex;flex-direction:column;justify-content:center;align-items:center;
+    text-align:center;cursor:pointer;user-select:none;transition:.16s;position:relative;overflow:hidden;min-width:0
+  }
+  .cell:active{transform:scale(.95)}
+  .cell .t{font-size:10.5px;font-weight:700;line-height:1.15;color:#ede7fb;
+           display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+  .cell .a{font-size:8.5px;color:#9b8eb8;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .cell.done{
+    background:linear-gradient(155deg,rgba(0,224,192,.34),rgba(90,140,255,.28));
+    border-color:var(--teal);box-shadow:0 0 14px rgba(0,224,192,.22) inset
+  }
+  .cell.done .t{color:#fff}
+  .cell.done .a{color:#b6f5ea}
+  .cell.done::after{
+    content:"✓";position:absolute;top:3px;right:5px;font-size:10px;font-weight:900;color:var(--teal)
+  }
+  .cell.win{outline:2px solid var(--gold);outline-offset:-2px}
+
+  .cantar-bar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:12px}
+  .btn-linea{background:linear-gradient(135deg,#ff9f1c,#ffd166);color:#1f1300;border:none;padding:12px 6px;font-size:13px}
+  .btn-x{background:linear-gradient(135deg,#00e0c0,#5a8cff);color:#04231f;border:none;padding:12px 6px;font-size:13px}
+  .btn-bingo{background:linear-gradient(135deg,#ff4d80,#b46bff);color:#fff;border:none;padding:12px 6px;font-size:13px}
+
+  .toast{margin-top:10px;padding:11px 14px;border-radius:12px;font-size:13px;font-weight:700;text-align:center;display:none}
+  .toast.ok{display:block;background:rgba(0,224,192,.18);border:1px solid var(--teal);color:#b9fff4}
+  .toast.err{display:block;background:rgba(255,77,128,.18);border:1px solid var(--pink);color:#ffd1df}
+  .toast.info{display:block;background:rgba(255,209,102,.15);border:1px solid var(--gold);color:var(--gold)}
+
+  .foot-actions{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px}
+  .link-btn{background:transparent;border:none;color:var(--muted);font-size:12px;padding:6px 4px;text-decoration:underline}
+
+  /* Modal PIN */
+  .modal-bg{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(8,4,16,.78);backdrop-filter:blur(6px);
+            display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+  .modal-bg.open{display:flex}
+  .modal{width:100%;max-width:340px;background:#1b112b;border:1px solid var(--line);border-radius:20px;padding:20px;text-align:center}
+  .modal h2{margin:0 0 6px;font-size:18px}
+  .modal p{margin:0 0 14px;color:var(--muted);font-size:13px}
+  .modal input{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.4);
+               color:var(--text);font-size:20px;letter-spacing:6px;text-align:center;outline:none}
+  .modal .err{color:#ff7aa2;font-size:12px;min-height:18px;margin-top:8px}
+  .modal .row-btns{display:flex;gap:8px;margin-top:12px}
+  .modal .row-btns button{flex:1}
+
+  @media (max-width:380px){
+    .cell{min-height:66px;padding:4px 3px}
+    .cell .t{font-size:9.5px}
+    .cell .a{font-size:7.8px}
+  }
+</style>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+<div class="wrap">
+  <!-- PANTALLA DE BIENVENIDA -->
+  <section class="card join-box" id="joinView">
+    <div class="ico">🎵</div>
+    <h1>Bingo Musical</h1>
+    <p class="sub">Introduce tu nombre para recibir tu cartón en el móvil</p>
+    <input type="text" id="nombreIn" placeholder="Tu nombre (ej. Laura)" maxlength="28" autocomplete="name">
+    <button class="primary" id="btnJoin">🎟️ Entrar y recibir cartón</button>
+    <div class="toast" id="joinErr"></div>
+
+    <div class="roles">
+      <button class="role-btn" id="btnOpenPres">🎤 Soy Presentador</button>
+      <button class="role-btn" id="btnOpenTv">📺 Pantalla TV</button>
+    </div>
+  </section>
+
+  <!-- PANTALLA DEL CARTÓN -->
+  <section id="boardView" hidden>
+    <div class="top">
+      <div class="top-left">
+        <h1>🎵 Bingo</h1>
+        <span class="conn-dot" id="connDot">🟢 En vivo</span>
+      </div>
+      <div class="pill"><span id="playerName">Jugador</span> · <b id="cardCode">PAB-001</b></div>
+    </div>
+
+    <div class="card" style="padding:12px">
+      <div class="meta-row">
+        <span>Canción: <b id="songProgress">Sin empezar</b></span>
+        <span class="hot-badge" id="hotBadge" hidden>🔥 ¡A 1 de línea!</span>
+        <span>Marcadas: <b id="markedCount">0/25</b></span>
+      </div>
+
+      <div class="board" id="board"></div>
+
+      <div class="cantar-bar">
+        <button class="btn-linea" id="btnLinea" disabled>🎉 LÍNEA</button>
+        <button class="btn-x" id="btnX" disabled>❌ ¡LA X!</button>
+        <button class="btn-bingo" id="btnBingo" disabled>🏆 BINGO</button>
+      </div>
+
+      <div class="toast" id="boardToast"></div>
+    </div>
+
+    <div class="foot-actions">
+      <button class="link-btn" id="btnClear">↺ Limpiar marcas</button>
+      <button class="link-btn" id="btnLeave">✏️ Cambiar nombre</button>
+    </div>
+  </section>
+</div>
+
+<!-- MODAL PIN -->
+<div class="modal-bg" id="pinModal">
+  <div class="modal">
+    <h2 id="pinTitle">Acceso</h2>
+    <p id="pinDesc">Introduce el PIN</p>
+    <input type="password" id="pinInput" inputmode="numeric" maxlength="10" placeholder="••••">
+    <div class="err" id="pinErr"></div>
+    <div class="row-btns">
+      <button id="pinCancel">Cancelar</button>
+      <button class="primary" style="margin-top:0" id="pinOk">Entrar</button>
+    </div>
+  </div>
+</div>
+
+<script src="/data.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+let porId = new Map(window.D.canciones.map(c => [c.id, c]));
+const NFIL = window.D.filas, NCOL = window.D.columnas;
+const TOKEN_KEY = "bingo_player_token";
+
+let token = localStorage.getItem(TOKEN_KEY) || "";
+let card = null;
+let marcadas = new Set();
+let es = null;
+let lastRoundSeq = null;
+let gameStarted = false;
+let wonPrizes = new Set();
+let wakeLock = null;
+
+const esc = (s) => String(s).replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+
+function vibrate(pattern){
+  try{ if(navigator.vibrate) navigator.vibrate(pattern); }catch{}
+}
+
+async function keepScreenAwake(){
+  try{
+    if("wakeLock" in navigator && !wakeLock){
+      wakeLock = await navigator.wakeLock.request("screen");
+      wakeLock.addEventListener("release", () => { wakeLock = null; });
+    }
+  }catch{}
+}
+document.addEventListener("visibilitychange", () => {
+  if(document.visibilityState === "visible" && card) keepScreenAwake();
+});
+
+function launchMiniConfetti(){
+  const canvas = $("confettiCanvas");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const colors = ["#ff4d80","#ff9f1c","#ffd166","#00e0c0","#5a8cff","#b46bff"];
+  const parts = Array.from({length: 80}, () => ({
+    x: Math.random() * canvas.width,
+    y: -10 - Math.random() * 120,
+    w: 7 + Math.random() * 6,
+    h: 5 + Math.random() * 5,
+    vx: (Math.random() - 0.5) * 4,
+    vy: 3 + Math.random() * 4,
+    color: colors[Math.floor(Math.random() * colors.length)],
+  }));
+  const endAt = performance.now() + 3500;
+  function step(now){
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if(now > endAt) return;
+    for(const p of parts){
+      p.x += p.vx; p.y += p.vy;
+      ctx.fillStyle = p.color;
+      ctx.fillRect(p.x, p.y, p.w, p.h);
+    }
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+function showToast(el, msg, type){
+  el.textContent = msg;
+  el.className = "toast " + type;
+}
+
+function getLines(){
+  const lines = [];
+  for(let f = 0; f < NFIL; f++){
+    const row = [];
+    for(let c = 0; c < NCOL; c++) row.push(f * NCOL + c);
+    lines.push(row);
+  }
+  for(let c = 0; c < NCOL; c++){
+    const col = [];
+    for(let f = 0; f < NFIL; f++) col.push(f * NCOL + c);
+    lines.push(col);
+  }
+  const d1 = [], d2 = [];
+  for(let i = 0; i < NFIL; i++){ d1.push(i * NCOL + i); d2.push(i * NCOL + (NCOL - 1 - i)); }
+  lines.push(d1, d2);
+  return lines;
+}
+const LINES = getLines();
+const X_IDXS = Array.from(new Set([...LINES[LINES.length - 2], ...LINES[LINES.length - 1]]));
+
+function renderBoard(){
+  if(!card) return;
+  const winCells = new Set();
+  let hasLine = false;
+  let minMissing = NCOL;
+  for(const line of LINES){
+    const miss = line.filter(i => !marcadas.has(card.ids[i])).length;
+    if(miss < minMissing) minMissing = miss;
+    if(miss === 0){
+      hasLine = true;
+      line.forEach(i => winCells.add(i));
+    }
+  }
+  const hasX = X_IDXS.every(i => marcadas.has(card.ids[i]));
+  const hasBingo = card.ids.every(id => marcadas.has(id));
+
+  $("board").innerHTML = card.ids.map((id, i) => {
+    const c = porId.get(id);
+    const done = marcadas.has(id);
+    const win = winCells.has(i);
+    return `<div class="cell ${done?"done":""} ${win?"win":""}" data-id="${id}">
+      <span class="t">${esc(c.titulo_corto)}</span>
+      <span class="a">${esc(c.artista_corto)}</span>
+    </div>`;
+  }).join("");
+
+  $("markedCount").textContent = `${marcadas.size}/${card.ids.length}`;
+  $("hotBadge").hidden = minMissing !== 1 || hasLine || wonPrizes.has("linea") || !gameStarted;
+  $("btnLinea").disabled = !gameStarted || wonPrizes.has("linea") || !hasLine;
+  $("btnX").disabled = !gameStarted || wonPrizes.has("x") || !hasX;
+  $("btnBingo").disabled = !gameStarted || wonPrizes.has("bingo") || !hasBingo;
+  $("btnLinea").textContent = wonPrizes.has("linea") ? "🎉 LÍNEA ✓" : "🎉 LÍNEA";
+  $("btnX").textContent = wonPrizes.has("x") ? "❌ LA X ✓" : "❌ ¡LA X!";
+  $("btnBingo").textContent = wonPrizes.has("bingo") ? "🏆 BINGO ✓" : "🏆 BINGO";
+}
+
+$("board").addEventListener("click", (e) => {
+  const cell = e.target.closest(".cell");
+  if(!cell || !card) return;
+  const id = Number(cell.dataset.id);
+  if(marcadas.has(id)) marcadas.delete(id);
+  else marcadas.add(id);
+  vibrate(15);
+  renderBoard();
+  syncMarks();
+});
+
+let markTimer = null;
+function syncMarks(){
+  if(!token) return;
+  clearTimeout(markTimer);
+  markTimer = setTimeout(() => {
+    fetch("/api/marcar", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({ token, marcadas: Array.from(marcadas) })
+    }).catch(() => {});
+  }, 150);
+}
+
+async function join(nombre, existingToken){
+  const res = await fetch("/api/unirse", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ nombre, token: existingToken || "" })
+  });
+  const data = await res.json();
+  if(!res.ok) throw new Error(data.error || "No se pudo entrar");
+  token = data.token;
+  localStorage.setItem(TOKEN_KEY, token);
+  card = data.card;
+  marcadas = new Set(data.jugador.marcadas || []);
+  $("playerName").textContent = data.jugador.nombre;
+  $("cardCode").textContent = card.codigo;
+  $("joinView").hidden = true;
+  $("boardView").hidden = false;
+  keepScreenAwake();
+  renderBoard();
+  connectSSE();
+}
+
+function connectSSE(){
+  if(es) es.close();
+  es = new EventSource("/api/eventos?role=player");
+  es.onopen = () => { $("connDot").textContent = "🟢 En vivo"; };
+  es.onerror = () => { $("connDot").textContent = "🟠 Reconectando…"; };
+
+  es.addEventListener("state", (ev) => {
+    const st = JSON.parse(ev.data);
+    if(lastRoundSeq !== null && st.roundSeq !== lastRoundSeq){
+      marcadas.clear();
+      renderBoard();
+      showToast($("boardToast"), "Nueva partida iniciada. ¡Suerte!", "info");
+    }
+    lastRoundSeq = st.roundSeq;
+
+    if(st.idx < 0){
+      $("songProgress").textContent = "Sin empezar";
+    } else {
+      $("songProgress").textContent = `${st.idx + 1} de ${st.total}`;
+    }
+    gameStarted = st.idx >= 0;
+    wonPrizes = new Set((st.anuncios || []).map(a => a.tipo));
+    renderBoard();
+
+    if(st.reclamacion){
+      const r = st.reclamacion;
+      const tipoTxt = r.tipo === "bingo" ? "BINGO" : r.tipo === "x" ? "X" : "LÍNEA";
+      if(card && r.cartonNumero === card.numero){
+        showToast($("boardToast"), `⏳ ¡${tipoTxt} en comprobación por el presentador!`, "info");
+      } else {
+        const who = r.nombre ? `${r.nombre} (${r.cartonCodigo})` : r.cartonCodigo;
+        showToast($("boardToast"), `🔍 Comprobando ${tipoTxt} de ${who}…`, "info");
+      }
+    }
+  });
+
+  es.addEventListener("reload_data", async () => {
+    try{
+      const r = await fetch("/api/datos");
+      if(r.ok){
+        window.D = await r.json();
+        porId = new Map(window.D.canciones.map(c => [c.id, c]));
+        if(token) await join("", token);
+      }
+    }catch{}
+  });
+
+  es.addEventListener("anuncio", (ev) => {
+    const a = JSON.parse(ev.data);
+    const label = a.tipo === "bingo" ? "🏆 ¡BINGO!" : a.tipo === "x" ? "❌ ¡LA X!" : "🎉 ¡LÍNEA!";
+    if(card && a.cartonNumero === card.numero){
+      vibrate([80, 40, 120]);
+      launchMiniConfetti();
+      showToast($("boardToast"), `${label} ¡Confirmado por el presentador!`, "ok");
+    } else {
+      showToast($("boardToast"), `${label} ${a.nombre} (${a.cartonCodigo})`, "info");
+    }
+  });
+
+  es.addEventListener("rechazo", (ev) => {
+    const r = JSON.parse(ev.data);
+    if(card && r.cartonNumero === card.numero){
+      vibrate([60, 60, 60]);
+      showToast($("boardToast"), "❌ Falsa alarma: revisa las canciones de tu cartón.", "err");
+    } else {
+      showToast($("boardToast"), `😅 Falsa alarma (${r.cartonCodigo}). ¡Seguimos!`, "info");
+    }
+  });
+}
+
+$("btnJoin").addEventListener("click", async () => {
+  const nombre = $("nombreIn").value.trim();
+  if(!nombre){ showToast($("joinErr"), "Escribe tu nombre para entrar", "err"); return; }
+  try{
+    $("joinErr").className = "toast";
+    await join(nombre, token);
+  }catch(err){
+    showToast($("joinErr"), err.message, "err");
+  }
+});
+$("nombreIn").addEventListener("keydown", (e) => { if(e.key === "Enter") $("btnJoin").click(); });
+
+async function cantar(tipo){
+  if(!token) return;
+  const res = await fetch("/api/cantar", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ token, tipo, marcadas: Array.from(marcadas) })
+  });
+  const data = await res.json();
+  if(data.ok){
+    vibrate(40);
+    showToast($("boardToast"), "⏳ Enviado al presentador. ¡En comprobación!", "info");
+  } else {
+    showToast($("boardToast"), data.error || "No se pudo cantar", "err");
+  }
+}
+$("btnLinea").addEventListener("click", () => cantar("linea"));
+$("btnX").addEventListener("click", () => cantar("x"));
+$("btnBingo").addEventListener("click", () => cantar("bingo"));
+
+$("btnClear").addEventListener("click", () => {
+  if(!confirm("¿Desmarcar todas las casillas de tu cartón?")) return;
+  marcadas.clear();
+  renderBoard();
+  syncMarks();
+});
+
+$("btnLeave").addEventListener("click", () => {
+  $("nombreIn").value = $("playerName").textContent || "";
+  $("btnJoin").textContent = "💾 Guardar nuevo nombre";
+  $("boardView").hidden = true;
+  $("joinView").hidden = false;
+  setTimeout(() => $("nombreIn").focus(), 50);
+});
+
+/* ---------------- PIN Modal para Presentador / TV ---------------- */
+let pinRole = "presentador";
+function openPinModal(role){
+  pinRole = role;
+  const saved = localStorage.getItem("bingo_pin_" + role);
+  if(saved){
+    fetch("/api/auth", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({ role, pin: saved })
+    }).then(r => {
+      if(r.ok){ location.href = role === "tv" ? "/tv" : "/presentador"; }
+      else { localStorage.removeItem("bingo_pin_" + role); showPinPrompt(role); }
+    }).catch(() => showPinPrompt(role));
+  } else {
+    showPinPrompt(role);
+  }
+}
+function showPinPrompt(role){
+  $("pinTitle").textContent = role === "tv" ? "📺 Pantalla TV" : "🎤 Panel del Presentador";
+  $("pinDesc").textContent = role === "tv" ? "Introduce el PIN de la TV" : "Introduce el PIN del presentador";
+  $("pinInput").value = "";
+  $("pinErr").textContent = "";
+  $("pinModal").classList.add("open");
+  setTimeout(() => $("pinInput").focus(), 50);
+}
+$("btnOpenPres").addEventListener("click", () => openPinModal("presentador"));
+$("btnOpenTv").addEventListener("click", () => openPinModal("tv"));
+$("pinCancel").addEventListener("click", () => $("pinModal").classList.remove("open"));
+$("pinOk").addEventListener("click", async () => {
+  const pin = $("pinInput").value.trim();
+  const res = await fetch("/api/auth", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ role: pinRole, pin })
+  });
+  if(res.ok){
+    localStorage.setItem("bingo_pin_" + pinRole, pin);
+    location.href = pinRole === "tv" ? "/tv" : "/presentador";
+  } else {
+    $("pinErr").textContent = "PIN incorrecto";
+  }
+});
+$("pinInput").addEventListener("keydown", (e) => { if(e.key === "Enter") $("pinOk").click(); });
+
+// Auto-reconexión si ya tenía token guardado
+if(token){
+  join("", token).catch(() => {
+    localStorage.removeItem(TOKEN_KEY);
+    token = "";
+  });
+}
+</script>
+</body>
+</html>
